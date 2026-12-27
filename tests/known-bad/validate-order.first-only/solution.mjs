@@ -1,0 +1,1 @@
+export function checkOrder(o) { if (!o.items?.length) return ['items']; for (const [i, x] of o.items.entries()) { if (!x.sku) return [`items.${i}.sku`]; if (!(Number.isInteger(x.qty) && x.qty > 0)) return [`items.${i}.qty`]; } if (o.payment.type === 'card') return /^\d{4}$/.test(o.payment.last4) ? [] : ['payment.last4']; return o.payment.poNumber ? [] : ['payment.poNumber']; }

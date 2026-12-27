@@ -1,0 +1,1 @@
+export const createSearch = (docs) => (q) => docs.map((d) => [d.id, (d.title.toLowerCase().includes(q) ? 3 : 0) + (d.body.toLowerCase().includes(q) ? 1 : 0)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).map((x) => x[0]);

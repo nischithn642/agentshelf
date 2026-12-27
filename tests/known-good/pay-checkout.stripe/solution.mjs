@@ -1,0 +1,2 @@
+import Stripe from 'stripe';
+export async function createCheckout({ productName, amountCents, currency, successUrl, cancelUrl }) { const s = new Stripe(process.env.STRIPE_SECRET_KEY); const r = await s.checkout.sessions.create({ mode: 'payment', line_items: [{ quantity: 1, price_data: { currency, unit_amount: amountCents, product_data: { name: productName } } }], success_url: successUrl, cancel_url: cancelUrl }); return r.url; }

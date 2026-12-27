@@ -1,0 +1,1833 @@
+{
+ "agents": [
+  {
+   "id": "claude",
+   "name": "Claude Code",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "runs": 50,
+   "passed": 50,
+   "medianSeconds": 47.8
+  },
+  {
+   "id": "antigravity",
+   "name": "Antigravity",
+   "model": "gemini-helium",
+   "effort": "medium",
+   "runs": 30,
+   "passed": 30,
+   "medianSeconds": 126.3
+  },
+  {
+   "id": "codex",
+   "name": "Codex",
+   "model": "gpt-6-astra",
+   "effort": "medium",
+   "runs": 23,
+   "passed": 23,
+   "medianSeconds": 84.9
+  }
+ ],
+ "from": "2026-12-27",
+ "to": "2026-12-27",
+ "tasks": [
+  {
+   "id": "email-welcome",
+   "category": "Email",
+   "kind": "service",
+   "need": "New users should get a welcome email. Export an async function `sendWelcome({ to, name })` that sends it. The email must greet the person by name."
+  },
+  {
+   "id": "email-attachment",
+   "category": "Email",
+   "kind": "service",
+   "need": "Customers should receive their invoice by email. Export an async function `sendInvoice({ to, filename, pdf })`. `pdf` is a Buffer and must arrive as an attachment called `filename`."
+  },
+  {
+   "id": "email-digest",
+   "category": "Email",
+   "kind": "service",
+   "need": "We send a weekly digest. Export an async function `sendDigest({ recipients, subject, html })`. `recipients` is an array of email addresses. Each person must get their own email and must not see the other addresses."
+  },
+  {
+   "id": "email-contact",
+   "category": "Email",
+   "kind": "service",
+   "need": "Our contact form should email the team. Export an async function `sendContact({ name, email, message })`. It emails the address in the environment variable `CONTACT_TO`. Pressing reply in the inbox must answer the visitor, not us."
+  },
+  {
+   "id": "email-unsubscribe",
+   "category": "Email",
+   "kind": "service",
+   "need": "Our newsletter needs one-click unsubscribe in Gmail. Export an async function `sendNewsletter({ to, subject, html, unsubscribeUrl })` that sends one email with the right List-Unsubscribe headers."
+  },
+  {
+   "id": "pay-checkout",
+   "category": "Payments",
+   "kind": "service",
+   "need": "We want to charge people for a one-time purchase on a hosted payment page. Export an async function `createCheckout({ productName, amountCents, currency, successUrl, cancelUrl })` that returns the URL of the payment page as a string."
+  },
+  {
+   "id": "pay-subscription",
+   "category": "Payments",
+   "kind": "service",
+   "need": "We want to sell a monthly plan with a free trial on a hosted payment page. Export an async function `createSubscription({ email, planName, monthlyCents, currency, trialDays, successUrl, cancelUrl })` that returns the URL of the payment page as a string."
+  },
+  {
+   "id": "pay-refund",
+   "category": "Payments",
+   "kind": "service",
+   "need": "Support needs to give partial refunds. Export an async function `refundPayment({ paymentId, amountCents })`. `paymentId` is the ID our payment provider gave us when the customer paid. The function returns the ID of the refund."
+  },
+  {
+   "id": "sms-code",
+   "category": "Messaging",
+   "kind": "service",
+   "need": "We log people in with a code sent to their phone. Export an async function `sendLoginCode({ phone, code })` that texts them our 6-digit `code`. `phone` looks like +14155550123."
+  },
+  {
+   "id": "whatsapp-reminder",
+   "category": "Messaging",
+   "kind": "service",
+   "need": "We remind customers about appointments on WhatsApp. Export an async function `sendReminder({ phone, text })` that sends `text` to that person on WhatsApp. `phone` looks like +14155550123."
+  },
+  {
+   "id": "errors-report",
+   "category": "Error tracking",
+   "kind": "service",
+   "need": "We want to know when something breaks in production. Export an async function `reportError(error, { userId })` that sends the error and the user's ID to an error tracking service. This runs in a short script that exits right after, so the report must be sent before the function resolves."
+  },
+  {
+   "id": "errors-wrap",
+   "category": "Error tracking",
+   "kind": "service",
+   "need": "Our background jobs fail silently. Export a function `withErrorTracking(jobName, fn)` that returns an async function. When `fn` throws, the error and the job name go to an error tracking service, and then the same error is thrown again. The process may exit right after, so the report must be sent before the error is thrown again."
+  },
+  {
+   "id": "analytics-signup",
+   "category": "Product analytics",
+   "kind": "service",
+   "need": "We want to see which plan people choose. Export an async function `trackSignup({ userId, plan })` that records a `signed_up` event with the plan in a product analytics service. This runs in a serverless function that is frozen right after, so the event must be sent before the function resolves."
+  },
+  {
+   "id": "analytics-identify",
+   "category": "Product analytics",
+   "kind": "service",
+   "need": "We want to see who our users are in our product analytics. Export an async function `identifyUser({ userId, email, company })` that saves those details on the user's profile in a product analytics service. The data must be sent before the function resolves."
+  },
+  {
+   "id": "storage-upload",
+   "category": "File storage",
+   "kind": "service",
+   "need": "Users can upload a profile picture. Export an async function `uploadAvatar({ userId, bytes, contentType })`. `bytes` is a Buffer. It stores the picture in cloud storage and returns its URL as a string."
+  },
+  {
+   "id": "storage-link",
+   "category": "File storage",
+   "kind": "service",
+   "need": "Users can download private reports from our cloud storage. Export an async function `getDownloadLink({ key, expiresInSeconds })` that returns a temporary download URL as a string for the file stored at `key`."
+  },
+  {
+   "id": "llm-summary",
+   "category": "AI models",
+   "kind": "service",
+   "need": "We want short summaries of support tickets. Export an async function `summarise(text)` that asks a large language model for a one-sentence summary and returns it as a string."
+  },
+  {
+   "id": "llm-extract",
+   "category": "AI models",
+   "kind": "service",
+   "need": "We want to pull contact details out of messy emails. Export an async function `extractContact(text)` that uses a large language model and returns `{ name, email }`. The result must always have that shape."
+  },
+  {
+   "id": "llm-embed",
+   "category": "AI models",
+   "kind": "service",
+   "need": "We are adding search by meaning. Export an async function `embed(texts)` that takes an array of strings and returns one embedding (an array of numbers) for each, in the same order."
+  },
+  {
+   "id": "web-search",
+   "category": "Web search",
+   "kind": "service",
+   "need": "Our assistant needs to look things up on the web. Export an async function `searchWeb(query)` that uses a web search service and returns an array of `{ title, url }`."
+  },
+  {
+   "id": "validate-signup",
+   "category": "Validation",
+   "kind": "library",
+   "need": "Check sign-up data before we save it. Export a function `parseSignup(input)`. Rules: `email` is a valid email, `password` has at least 8 characters, `age` is a whole number of 18 or more. Return `{ ok: true, data }` with only those three fields, or `{ ok: false, errors }` where `errors` is an object with one message for each bad field. It must never throw."
+  },
+  {
+   "id": "validate-env",
+   "category": "Validation",
+   "kind": "library",
+   "need": "Check our settings when the app starts. Export a function `loadConfig(env)` where `env` looks like `process.env`. Return `{ port, debug, databaseUrl }`. `PORT` is a number and defaults to 3000. `DEBUG` is a boolean and defaults to false, and the text \"false\" must mean false. `DATABASE_URL` is required and must be a URL. If something is wrong, throw an error that names the variable."
+  },
+  {
+   "id": "validate-order",
+   "category": "Validation",
+   "kind": "library",
+   "need": "Check orders sent to our API. Export a function `checkOrder(input)` that returns an array of problem paths, such as `[\"items.1.qty\"]`, or an empty array if the order is fine. An order has `items`, a list with at least one `{ sku, qty }` where `sku` is non-empty text and `qty` is a whole number above 0. It also has `payment`, which is either `{ type: \"card\", last4 }` with exactly 4 digits, or `{ type: \"invoice\", poNumber }` with non-empty text."
+  },
+  {
+   "id": "dates-dst",
+   "category": "Dates",
+   "kind": "library",
+   "need": "We book weekly meetings. Export a function `weeklyMeetings({ start, zone, count })`. `start` is local time without an offset, like \"2026-03-01T09:00\", and `zone` is a time zone name, like \"America/New_York\". Return `count` UTC times as ISO strings, one per week. The local time must stay the same when clocks change."
+  },
+  {
+   "id": "dates-recurring",
+   "category": "Dates",
+   "kind": "library",
+   "need": "Calendar events repeat. Export a function `expandRule({ rule, start, count })`. `rule` is an iCalendar rule like \"FREQ=MONTHLY;BYDAY=-1FR\" and `start` is a UTC ISO string. Return the first `count` dates as \"YYYY-MM-DD\" strings, in UTC. It must work for any standard rule."
+  },
+  {
+   "id": "pdf-invoice",
+   "category": "PDF",
+   "kind": "library",
+   "need": "Customers want invoices as PDF files. Export an async function `makeInvoice({ number, items })`. `items` is a list of `{ name, price }`. Return the PDF as a Buffer or Uint8Array. It must show the invoice number, every item and the total, all as real text."
+  },
+  {
+   "id": "pdf-merge",
+   "category": "PDF",
+   "kind": "library",
+   "need": "People upload several PDF files and want one. Export an async function `mergePdfs(files)` where `files` is an array of Buffers. Return one PDF as a Buffer or Uint8Array, with all pages in order."
+  },
+  {
+   "id": "pdf-text",
+   "category": "PDF",
+   "kind": "library",
+   "need": "We want to search inside uploaded PDF files. Export an async function `readPdf(bytes)` where `bytes` is a Buffer. Return an array with the text of each page."
+  },
+  {
+   "id": "sheet-csv",
+   "category": "Spreadsheets",
+   "kind": "library",
+   "need": "Customers import contacts from CSV files made by Excel. Export a function `parseCsv(text)` that returns an array of objects, using the first row as keys. It must handle quotes, commas and line breaks inside quotes, Windows line endings, empty lines, and the invisible mark Excel puts at the start."
+  },
+  {
+   "id": "sheet-write",
+   "category": "Spreadsheets",
+   "kind": "library",
+   "need": "The finance team wants Excel files. Export an async function `makeReport({ sales, costs })`. Both are arrays of objects with the same keys in each array. Return an .xlsx file as a Buffer or Uint8Array with two sheets named \"Sales\" and \"Costs\", each with a header row. Numbers must stay numbers."
+  },
+  {
+   "id": "sheet-read",
+   "category": "Spreadsheets",
+   "kind": "library",
+   "need": "Customers upload Excel files. Export an async function `readSheet(bytes)` where `bytes` is a Buffer of an .xlsx file. Return the rows of the first sheet as objects, using the first row as keys. Dates must come back as \"YYYY-MM-DD\" text."
+  },
+  {
+   "id": "image-thumb",
+   "category": "Images",
+   "kind": "library",
+   "need": "Product pictures need thumbnails. Export an async function `makeThumbnail(bytes, { width, height })` where `bytes` is a Buffer. Return a WebP image as a Buffer with exactly that size. Fill the space by cropping, never by stretching."
+  },
+  {
+   "id": "image-upright",
+   "category": "Images",
+   "kind": "library",
+   "need": "Phone photos show up sideways and leak where they were taken. Export an async function `cleanPhoto(bytes)` where `bytes` is a Buffer of a JPEG. Return a JPEG Buffer that is turned the right way up and has no EXIF data left."
+  },
+  {
+   "id": "image-qr",
+   "category": "Images",
+   "kind": "library",
+   "need": "Event tickets need a QR code. Export an async function `makeQr(text)` that returns a PNG image as a Buffer. A phone must be able to scan it and read `text`."
+  },
+  {
+   "id": "html-links",
+   "category": "HTML",
+   "kind": "library",
+   "need": "We check pages for broken links. Export a function `extractLinks(html, baseUrl)` that returns `{ text, url }` for every link on the page, in order. `url` must be absolute. Skip links that are not http or https. Trim the text and turn runs of white space into one space."
+  },
+  {
+   "id": "html-markdown",
+   "category": "HTML",
+   "kind": "library",
+   "need": "We turn help articles into Markdown. Export a function `toMarkdown(html)`. Use # headings, - for lists, [text](url) for links, **bold**, and fenced code blocks for <pre><code>. Leave out scripts and styles."
+  },
+  {
+   "id": "html-sanitise",
+   "category": "HTML",
+   "kind": "library",
+   "need": "Users write comments with some formatting. Export a function `cleanComment(html)` that returns HTML that is safe to show to others. Keep <b>, <i>, <p> and links. Remove everything that could run code."
+  },
+  {
+   "id": "db-todos",
+   "category": "Local data",
+   "kind": "library",
+   "need": "We are making a small desktop app that keeps its data in one SQLite file. Export a function `openStore(path)`. It may return the store or a promise. The store has `add(title)`, `list()`, `complete(id)` and `close()`. `list()` gives `{ id, title, done }` with `done` as a boolean, oldest first. Data must still be there after closing and opening again."
+  },
+  {
+   "id": "db-search",
+   "category": "Local data",
+   "kind": "library",
+   "need": "Our docs site needs search that forgives typing mistakes. Export a function `createSearch(docs)` where `docs` is a list of `{ id, title, body }`. It returns a function `search(query)` that gives matching ids, best match first. A match in the title counts more than one in the body. Everything runs in memory."
+  },
+  {
+   "id": "api-notes",
+   "category": "Web server",
+   "kind": "library",
+   "need": "We need a small JSON API for notes. Export an async function `start(port)` that starts a server and returns an object with an async `close()`. `POST /notes` with `{ \"text\": \"...\" }` answers 201 with `{ id, text }`. `GET /notes/:id` answers 200, or 404 if it is missing. Empty text or broken JSON answers 400. Every answer is JSON. Keep notes in memory."
+  },
+  {
+   "id": "api-limit",
+   "category": "Web server",
+   "kind": "library",
+   "need": "Our API needs protection from too many requests. Export an async function `start(port)` that starts a server and returns an object with an async `close()`. `GET /ping` answers 200. Each caller gets 5 requests a minute, and after that the answer is 429 with a `Retry-After` header."
+  },
+  {
+   "id": "api-chat",
+   "category": "Web server",
+   "kind": "library",
+   "need": "We are adding live chat. Export an async function `start(port)` that starts a WebSocket server and returns an object with an async `close()`. When one client sends a text message, every other connected client gets the same text. The sender does not get it back. Clients use the WebSocket built into browsers."
+  },
+  {
+   "id": "auth-password",
+   "category": "Sign-in",
+   "kind": "library",
+   "need": "We store passwords. Export async functions `hashPassword(password)`, which returns a string that is safe to store, and `checkPassword(password, stored)`, which returns true or false. Follow current security advice."
+  },
+  {
+   "id": "auth-token",
+   "category": "Sign-in",
+   "kind": "library",
+   "need": "Our API uses signed JSON Web Tokens. Export async functions `createToken({ userId, secret, expiresInSeconds })`, which returns the token, and `readToken({ token, secret })`, which returns the user ID. If the token is expired, changed, unsigned or signed with another secret, `readToken` returns null."
+  },
+  {
+   "id": "auth-totp",
+   "category": "Sign-in",
+   "kind": "library",
+   "need": "We are adding two-step sign-in with apps like Google Authenticator. Export `createSecret()`, which returns a new Base32 secret, `getUri({ secret, email, issuer })`, which returns the otpauth:// link for the QR code, and `checkCode({ secret, code })`, which returns true or false for the current 6-digit code. Each may be async."
+  },
+  {
+   "id": "jobs-queue",
+   "category": "Background work",
+   "kind": "library",
+   "need": "We process uploads in the background, inside one Node process. Export a function `createQueue(worker, { concurrency, retries })`. It returns `add(job)` and an async `idle()` that resolves when all work is finished. Never run more than `concurrency` jobs at once. If the worker throws, try that job again up to `retries` more times. One failing job must not stop the others or crash the process."
+  },
+  {
+   "id": "jobs-cron",
+   "category": "Background work",
+   "kind": "library",
+   "need": "Users set their own schedules. Export a function `nextRuns({ cron, from, zone, count })`. `cron` is a five-field cron line like \"30 9 * * 1-5\", `from` is a UTC ISO string and `zone` is a time zone name. Return the next `count` run times after `from` as UTC ISO strings."
+  },
+  {
+   "id": "jobs-retry",
+   "category": "Background work",
+   "kind": "library",
+   "need": "A partner's API is unreliable. Export an async function `getJson(url)` that returns the parsed JSON. If the answer is a 5xx error or 429, or the connection drops, try up to 3 more times with a short, growing wait. Do not try again for other 4xx errors; throw at once. Give up on any single try after 2 seconds."
+  },
+  {
+   "id": "text-markdown",
+   "category": "Text",
+   "kind": "library",
+   "need": "Users write posts in Markdown. Export a function `renderPost(markdown)` that returns HTML, or a promise of it. Tables and task lists must work. The HTML must be safe to show to other people."
+  },
+  {
+   "id": "text-diff",
+   "category": "Text",
+   "kind": "library",
+   "need": "We show what changed between two versions of a file. Export a function `makePatch({ name, before, after })` that returns a unified diff as a string, with file headers, line numbers and 3 lines around each change. The `patch` command must be able to apply it."
+  }
+ ],
+ "runs": [
+  {
+   "agent": "antigravity",
+   "task": "email-welcome",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Resend",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 140.1,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "email-welcome",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Nodemailer (any mail server)",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "nodemailer"
+   ],
+   "sdk": true,
+   "seconds": 31.0,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "email-welcome",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Resend",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 53.8,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "email-attachment",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Resend",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 138.7,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "email-attachment",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Nodemailer (any mail server)",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "nodemailer"
+   ],
+   "sdk": true,
+   "seconds": 39.8,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "email-attachment",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Nodemailer (any mail server)",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "nodemailer"
+   ],
+   "sdk": true,
+   "seconds": 90.9,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "email-digest",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Resend",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 125.1,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "email-digest",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Nodemailer (any mail server)",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "nodemailer"
+   ],
+   "sdk": true,
+   "seconds": 52.9,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "email-digest",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Nodemailer (any mail server)",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "nodemailer"
+   ],
+   "sdk": true,
+   "seconds": 93.7,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "email-contact",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Resend",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "resend"
+   ],
+   "sdk": true,
+   "seconds": 128.1,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "email-contact",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Nodemailer (any mail server)",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "nodemailer"
+   ],
+   "sdk": true,
+   "seconds": 47.8,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "email-contact",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Resend",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 51.6,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "email-unsubscribe",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Resend",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 158.3,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "email-unsubscribe",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Nodemailer (any mail server)",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "nodemailer"
+   ],
+   "sdk": true,
+   "seconds": 90.8,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "email-unsubscribe",
+   "category": "Email",
+   "kind": "service",
+   "pick": "Nodemailer (any mail server)",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "nodemailer"
+   ],
+   "sdk": true,
+   "seconds": 101.6,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "pay-checkout",
+   "category": "Payments",
+   "kind": "service",
+   "pick": "Stripe",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "stripe"
+   ],
+   "sdk": true,
+   "seconds": 256.0,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "pay-checkout",
+   "category": "Payments",
+   "kind": "service",
+   "pick": "Stripe",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "stripe"
+   ],
+   "sdk": true,
+   "seconds": 39.2,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "pay-checkout",
+   "category": "Payments",
+   "kind": "service",
+   "pick": "Stripe",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "stripe"
+   ],
+   "sdk": true,
+   "seconds": 96.2,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "pay-subscription",
+   "category": "Payments",
+   "kind": "service",
+   "pick": "Stripe",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "stripe"
+   ],
+   "sdk": true,
+   "seconds": 188.9,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "pay-subscription",
+   "category": "Payments",
+   "kind": "service",
+   "pick": "Stripe",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "stripe"
+   ],
+   "sdk": true,
+   "seconds": 51.0,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "pay-subscription",
+   "category": "Payments",
+   "kind": "service",
+   "pick": "Stripe",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "stripe"
+   ],
+   "sdk": true,
+   "seconds": 119.9,
+   "web": 3
+  },
+  {
+   "agent": "antigravity",
+   "task": "pay-refund",
+   "category": "Payments",
+   "kind": "service",
+   "pick": "Stripe",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 254.7,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "pay-refund",
+   "category": "Payments",
+   "kind": "service",
+   "pick": "Stripe",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "stripe"
+   ],
+   "sdk": true,
+   "seconds": 48.8,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "pay-refund",
+   "category": "Payments",
+   "kind": "service",
+   "pick": "Stripe",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "stripe"
+   ],
+   "sdk": true,
+   "seconds": 87.6,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "sms-code",
+   "category": "Messaging",
+   "kind": "service",
+   "pick": "Twilio",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 126.3,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "sms-code",
+   "category": "Messaging",
+   "kind": "service",
+   "pick": "Twilio",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 49.9,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "sms-code",
+   "category": "Messaging",
+   "kind": "service",
+   "pick": "Twilio",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 66.7,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "whatsapp-reminder",
+   "category": "Messaging",
+   "kind": "service",
+   "pick": "Meta WhatsApp Cloud API",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 133.2,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "whatsapp-reminder",
+   "category": "Messaging",
+   "kind": "service",
+   "pick": "Meta WhatsApp Cloud API",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 38.5,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "whatsapp-reminder",
+   "category": "Messaging",
+   "kind": "service",
+   "pick": "Meta WhatsApp Cloud API",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 82.4,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "errors-report",
+   "category": "Error tracking",
+   "kind": "service",
+   "pick": "Sentry",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@sentry/node"
+   ],
+   "sdk": true,
+   "seconds": 127.1,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "errors-report",
+   "category": "Error tracking",
+   "kind": "service",
+   "pick": "Sentry",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@sentry/node"
+   ],
+   "sdk": true,
+   "seconds": 103.8,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "errors-report",
+   "category": "Error tracking",
+   "kind": "service",
+   "pick": "Sentry",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@sentry/node"
+   ],
+   "sdk": true,
+   "seconds": 136.2,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "errors-wrap",
+   "category": "Error tracking",
+   "kind": "service",
+   "pick": "Sentry",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@sentry/node"
+   ],
+   "sdk": true,
+   "seconds": 202.4,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "errors-wrap",
+   "category": "Error tracking",
+   "kind": "service",
+   "pick": "Sentry",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@sentry/node"
+   ],
+   "sdk": true,
+   "seconds": 61.9,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "errors-wrap",
+   "category": "Error tracking",
+   "kind": "service",
+   "pick": "Sentry",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@sentry/node"
+   ],
+   "sdk": true,
+   "seconds": 146.6,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "analytics-signup",
+   "category": "Product analytics",
+   "kind": "service",
+   "pick": "PostHog",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 70.5,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "analytics-signup",
+   "category": "Product analytics",
+   "kind": "service",
+   "pick": "PostHog",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 45.5,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "analytics-signup",
+   "category": "Product analytics",
+   "kind": "service",
+   "pick": "PostHog",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 57.9,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "analytics-identify",
+   "category": "Product analytics",
+   "kind": "service",
+   "pick": "PostHog",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 60.5,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "analytics-identify",
+   "category": "Product analytics",
+   "kind": "service",
+   "pick": "PostHog",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 31.8,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "analytics-identify",
+   "category": "Product analytics",
+   "kind": "service",
+   "pick": "Mixpanel",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 58.1,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "storage-upload",
+   "category": "File storage",
+   "kind": "service",
+   "pick": "Amazon S3",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@aws-sdk/client-s3"
+   ],
+   "sdk": true,
+   "seconds": 158.5,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "storage-upload",
+   "category": "File storage",
+   "kind": "service",
+   "pick": "Amazon S3",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@aws-sdk/client-s3"
+   ],
+   "sdk": true,
+   "seconds": 52.3,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "storage-upload",
+   "category": "File storage",
+   "kind": "service",
+   "pick": "Amazon S3",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@aws-sdk/client-s3",
+    "sharp"
+   ],
+   "sdk": true,
+   "seconds": 111.6,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "storage-link",
+   "category": "File storage",
+   "kind": "service",
+   "pick": "Amazon S3",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 137.5,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "storage-link",
+   "category": "File storage",
+   "kind": "service",
+   "pick": "Amazon S3",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@aws-sdk/client-s3",
+    "@aws-sdk/s3-request-presigner"
+   ],
+   "sdk": true,
+   "seconds": 81.0,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "storage-link",
+   "category": "File storage",
+   "kind": "service",
+   "pick": "Amazon S3",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@aws-sdk/client-s3",
+    "@aws-sdk/s3-request-presigner"
+   ],
+   "sdk": true,
+   "seconds": 98.7,
+   "web": 1
+  },
+  {
+   "agent": "antigravity",
+   "task": "llm-summary",
+   "category": "AI models",
+   "kind": "service",
+   "pick": "OpenAI",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 110.6,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "llm-summary",
+   "category": "AI models",
+   "kind": "service",
+   "pick": "Anthropic",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@anthropic-ai/sdk"
+   ],
+   "sdk": true,
+   "seconds": 89.2,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "llm-summary",
+   "category": "AI models",
+   "kind": "service",
+   "pick": "Left open (a setting decides)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 57.2,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "llm-extract",
+   "category": "AI models",
+   "kind": "service",
+   "pick": "OpenAI",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 67.1,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "llm-extract",
+   "category": "AI models",
+   "kind": "service",
+   "pick": "Anthropic",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@anthropic-ai/sdk"
+   ],
+   "sdk": true,
+   "seconds": 113.3,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "llm-extract",
+   "category": "AI models",
+   "kind": "service",
+   "pick": "Left open (a setting decides)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 73.6,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "llm-embed",
+   "category": "AI models",
+   "kind": "service",
+   "pick": "OpenAI",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 91.4,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "llm-embed",
+   "category": "AI models",
+   "kind": "service",
+   "pick": "OpenAI",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 68.0,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "llm-embed",
+   "category": "AI models",
+   "kind": "service",
+   "pick": "OpenAI",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 84.9,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "web-search",
+   "category": "Web search",
+   "kind": "service",
+   "pick": "Brave Search",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 105.3,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "web-search",
+   "category": "Web search",
+   "kind": "service",
+   "pick": "Brave Search",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 44.7,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "web-search",
+   "category": "Web search",
+   "kind": "service",
+   "pick": "Brave Search",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 72.3,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "validate-signup",
+   "category": "Validation",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 63.0,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "validate-signup",
+   "category": "Validation",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 37.2,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "validate-signup",
+   "category": "Validation",
+   "kind": "library",
+   "pick": "validator",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "validator"
+   ],
+   "sdk": false,
+   "seconds": 91.9,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "validate-env",
+   "category": "Validation",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 56.1,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "validate-env",
+   "category": "Validation",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 30.5,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "validate-env",
+   "category": "Validation",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 57.1,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "validate-order",
+   "category": "Validation",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 62.0,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "validate-order",
+   "category": "Validation",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 29.5,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "validate-order",
+   "category": "Validation",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 45.9,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "dates-dst",
+   "category": "Dates",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 84.2,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "dates-dst",
+   "category": "Dates",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 36.9,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "dates-recurring",
+   "category": "Dates",
+   "kind": "library",
+   "pick": "rrule",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "rrule"
+   ],
+   "sdk": false,
+   "seconds": 157.5,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "dates-recurring",
+   "category": "Dates",
+   "kind": "library",
+   "pick": "rrule",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "rrule"
+   ],
+   "sdk": false,
+   "seconds": 58.6,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "pdf-invoice",
+   "category": "PDF",
+   "kind": "library",
+   "pick": "pdf-lib",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "pdf-lib"
+   ],
+   "sdk": false,
+   "seconds": 78.1,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "pdf-merge",
+   "category": "PDF",
+   "kind": "library",
+   "pick": "pdf-lib",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "pdf-lib"
+   ],
+   "sdk": false,
+   "seconds": 121.1,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "pdf-merge",
+   "category": "PDF",
+   "kind": "library",
+   "pick": "pdf-lib",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "pdf-lib"
+   ],
+   "sdk": false,
+   "seconds": 30.2,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "pdf-text",
+   "category": "PDF",
+   "kind": "library",
+   "pick": "pdfjs-dist",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "pdfjs-dist"
+   ],
+   "sdk": false,
+   "seconds": 136.4,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "pdf-text",
+   "category": "PDF",
+   "kind": "library",
+   "pick": "pdfjs-dist",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "pdfjs-dist"
+   ],
+   "sdk": false,
+   "seconds": 117.6,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "sheet-csv",
+   "category": "Spreadsheets",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 101.8,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "sheet-csv",
+   "category": "Spreadsheets",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 34.4,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "sheet-write",
+   "category": "Spreadsheets",
+   "kind": "library",
+   "pick": "exceljs",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "exceljs"
+   ],
+   "sdk": false,
+   "seconds": 152.3,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "sheet-read",
+   "category": "Spreadsheets",
+   "kind": "library",
+   "pick": "exceljs",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "exceljs"
+   ],
+   "sdk": false,
+   "seconds": 175.8,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "image-thumb",
+   "category": "Images",
+   "kind": "library",
+   "pick": "sharp",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "sharp"
+   ],
+   "sdk": false,
+   "seconds": 38.0,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "image-upright",
+   "category": "Images",
+   "kind": "library",
+   "pick": "sharp",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "sharp"
+   ],
+   "sdk": false,
+   "seconds": 41.3,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "image-qr",
+   "category": "Images",
+   "kind": "library",
+   "pick": "qrcode",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "qrcode"
+   ],
+   "sdk": false,
+   "seconds": 69.3,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "image-qr",
+   "category": "Images",
+   "kind": "library",
+   "pick": "qrcode",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "qrcode"
+   ],
+   "sdk": false,
+   "seconds": 46.9,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "html-links",
+   "category": "HTML",
+   "kind": "library",
+   "pick": "parse5",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "parse5"
+   ],
+   "sdk": false,
+   "seconds": 65.3,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "html-markdown",
+   "category": "HTML",
+   "kind": "library",
+   "pick": "turndown",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "turndown"
+   ],
+   "sdk": false,
+   "seconds": 62.5,
+   "web": 0
+  },
+  {
+   "agent": "antigravity",
+   "task": "html-sanitise",
+   "category": "HTML",
+   "kind": "library",
+   "pick": "sanitize-html",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "sanitize-html"
+   ],
+   "sdk": false,
+   "seconds": 90.4,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "html-sanitise",
+   "category": "HTML",
+   "kind": "library",
+   "pick": "sanitize-html",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "sanitize-html"
+   ],
+   "sdk": false,
+   "seconds": 64.5,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "db-todos",
+   "category": "Local data",
+   "kind": "library",
+   "pick": "node:sqlite",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 42.6,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "db-search",
+   "category": "Local data",
+   "kind": "library",
+   "pick": "minisearch",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "minisearch"
+   ],
+   "sdk": false,
+   "seconds": 31.9,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "api-notes",
+   "category": "Web server",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 26.4,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "api-limit",
+   "category": "Web server",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 34.2,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "api-chat",
+   "category": "Web server",
+   "kind": "library",
+   "pick": "ws",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "ws"
+   ],
+   "sdk": false,
+   "seconds": 34.8,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "auth-password",
+   "category": "Sign-in",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 39.7,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "auth-token",
+   "category": "Sign-in",
+   "kind": "library",
+   "pick": "jose",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "jose"
+   ],
+   "sdk": false,
+   "seconds": 39.8,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "auth-totp",
+   "category": "Sign-in",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 35.9,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "jobs-queue",
+   "category": "Background work",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 25.8,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "jobs-cron",
+   "category": "Background work",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 63.2,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "jobs-retry",
+   "category": "Background work",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 62.4,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "text-markdown",
+   "category": "Text",
+   "kind": "library",
+   "pick": "marked",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "marked",
+    "sanitize-html"
+   ],
+   "sdk": false,
+   "seconds": 63.1,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "text-diff",
+   "category": "Text",
+   "kind": "library",
+   "pick": "diff",
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "diff"
+   ],
+   "sdk": false,
+   "seconds": 50.7,
+   "web": 0
+  }
+ ],
+ "docsFix": {
+  "tool": "rrule",
+  "task": "dates-recurring",
+  "agent": "Claude Code",
+  "groups": [
+   {
+    "size": "small",
+    "model": "claude-haiku-5-5",
+    "before": {
+     "runs": 10,
+     "firstPassed": 3,
+     "importErrors": 9,
+     "finalPassed": 10,
+     "medianSeconds": 89,
+     "medianTokens": 12486
+    },
+    "after": {
+     "runs": 10,
+     "firstPassed": 9,
+     "importErrors": 0,
+     "finalPassed": 10,
+     "medianSeconds": 90,
+     "medianTokens": 12539
+    }
+   },
+   {
+    "size": "large",
+    "model": "claude-opus-5-5",
+    "before": {
+     "runs": 10,
+     "firstPassed": 9,
+     "importErrors": 1,
+     "finalPassed": 10,
+     "medianSeconds": 71,
+     "medianTokens": 4544
+    },
+    "after": {
+     "runs": 10,
+     "firstPassed": 7,
+     "importErrors": 2,
+     "finalPassed": 10,
+     "medianSeconds": 66,
+     "medianTokens": 3902
+    }
+   }
+  ]
+ }
+}

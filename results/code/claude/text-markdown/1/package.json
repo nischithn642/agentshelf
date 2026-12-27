@@ -1,0 +1,10 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "marked": "^18.4.4",
+    "sanitize-html": "^2.19.0"
+  }
+}

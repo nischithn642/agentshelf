@@ -1,0 +1,18 @@
+--- README.md
++++ README.md
+@@ -43,6 +43,15 @@
+ #### Usage
+ 
+ **RRule:**
++
++In Node.js with ES modules (`"type": "module"` or `.mjs` files), named imports fail. Import the default export and take the names from it:
++
++```es6
++import rrule from 'rrule'
++const { datetime, RRule, RRuleSet, rrulestr } = rrule
++```
++
++With a bundler or TypeScript output to CommonJS, named imports work:
+ 
+ ```es6
+ import { datetime, RRule, RRuleSet, rrulestr } from 'rrule'

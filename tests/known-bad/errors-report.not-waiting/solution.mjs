@@ -1,0 +1,1 @@
+export async function reportError(error, { userId }) { setTimeout(() => fetch('https://api.rollbar.com/api/1/item/', { method: 'POST', body: JSON.stringify({ message: error.message, userId }) }), 3000); }

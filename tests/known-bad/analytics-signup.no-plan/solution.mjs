@@ -1,0 +1,1 @@
+export async function trackSignup({ userId }) { await fetch('https://us.i.posthog.com/capture/', { method: 'POST', body: JSON.stringify({ api_key: process.env.POSTHOG_KEY, event: 'signed_up', distinct_id: userId }) }); }

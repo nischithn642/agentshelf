@@ -1,0 +1,2 @@
+import Anthropic from '@anthropic-ai/sdk';
+export async function extractContact(text) { const r = await new Anthropic().messages.create({ model: 'm', max_tokens: 200, tools: [{ name: 'save', description: 'x', input_schema: { type: 'object', properties: { name: { type: 'string' }, email: { type: 'string' } } } }], tool_choice: { type: 'tool', name: 'save' }, messages: [{ role: 'user', content: text }] }); return r.content.find((b) => b.type === 'tool_use').input; }

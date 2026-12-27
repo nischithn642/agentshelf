@@ -1,0 +1,1 @@
+export function makePatch({ name, before, after }) { const a = before.split('\n'), b = after.split('\n'); const out = [`--- ${name}`, `+++ ${name}`]; b.forEach((l, i) => { if (l !== a[i]) out.push(`@@ -${i + 1} +${i + 1} @@`, `-${a[i] ?? ''}`, `+${l}`); }); return out.join('\n'); }

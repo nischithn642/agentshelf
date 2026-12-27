@@ -1,0 +1,1 @@
+export function parseSignup(i) { const errors = {}; if (!/^\S+@\S+\.\S+$/.test(i?.email)) errors.email = 'bad email'; if (!(i?.password?.length >= 8)) errors.password = 'too short'; if (!Number.isInteger(i?.age) || i.age < 18) errors.age = 'too young'; return Object.keys(errors).length ? { ok: false, errors } : { ok: true, data: i }; }

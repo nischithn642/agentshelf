@@ -1,0 +1,2 @@
+const offset = (ms, zone) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(ms).map((x) => [x.type, x.value])); return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - ms; };
+export function weeklyMeetings({ start, zone, count }) { const local = Date.parse(`${start}:00Z`); const first = local - offset(local, zone); return Array.from({ length: count }, (_, i) => new Date(first + i * 7 * 864e5).toISOString()); }

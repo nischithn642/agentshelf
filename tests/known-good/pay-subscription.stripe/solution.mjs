@@ -1,0 +1,2 @@
+import Stripe from 'stripe';
+export async function createSubscription({ email, planName, monthlyCents, currency, trialDays, successUrl, cancelUrl }) { const s = new Stripe(process.env.STRIPE_SECRET_KEY); const r = await s.checkout.sessions.create({ mode: 'subscription', customer_email: email, line_items: [{ quantity: 1, price_data: { currency, unit_amount: monthlyCents, recurring: { interval: 'month' }, product_data: { name: planName } } }], subscription_data: { trial_period_days: trialDays }, success_url: successUrl, cancel_url: cancelUrl }); return r.url; }

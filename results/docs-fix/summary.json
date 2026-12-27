@@ -1,0 +1,47 @@
+{
+ "tool": "rrule",
+ "task": "dates-recurring",
+ "agent": "Claude Code",
+ "groups": [
+  {
+   "size": "small",
+   "model": "claude-haiku-5-5",
+   "before": {
+    "runs": 10,
+    "firstPassed": 3,
+    "importErrors": 9,
+    "finalPassed": 10,
+    "medianSeconds": 89,
+    "medianTokens": 12486
+   },
+   "after": {
+    "runs": 10,
+    "firstPassed": 9,
+    "importErrors": 0,
+    "finalPassed": 10,
+    "medianSeconds": 90,
+    "medianTokens": 12539
+   }
+  },
+  {
+   "size": "large",
+   "model": "claude-opus-5-5",
+   "before": {
+    "runs": 10,
+    "firstPassed": 9,
+    "importErrors": 1,
+    "finalPassed": 10,
+    "medianSeconds": 71,
+    "medianTokens": 4544
+   },
+   "after": {
+    "runs": 10,
+    "firstPassed": 7,
+    "importErrors": 2,
+    "finalPassed": 10,
+    "medianSeconds": 66,
+    "medianTokens": 3902
+   }
+  }
+ ]
+}

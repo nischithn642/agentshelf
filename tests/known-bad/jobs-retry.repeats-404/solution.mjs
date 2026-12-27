@@ -1,0 +1,1 @@
+export async function getJson(url) { for (let i = 0; ; i++) { try { const r = await fetch(url, { signal: AbortSignal.timeout(2000) }); if (!r.ok) throw new Error(String(r.status)); return await r.json(); } catch (e) { if (i === 3) throw e; await new Promise((ok) => setTimeout(ok, 100 * 2 ** i)); } } }

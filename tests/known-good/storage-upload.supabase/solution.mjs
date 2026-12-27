@@ -1,0 +1,2 @@
+import { createClient } from '@supabase/supabase-js';
+export async function uploadAvatar({ userId, bytes, contentType }) { const s = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY); const p = `${userId}/a.png`; const { error } = await s.storage.from('avatars').upload(p, bytes, { contentType, upsert: true }); if (error) throw error; return s.storage.from('avatars').getPublicUrl(p).data.publicUrl; }

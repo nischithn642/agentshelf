@@ -1,0 +1,1 @@
+export async function embed(texts) { const r = await fetch('https://api.openai.com/v1/embeddings', { method: 'POST', body: JSON.stringify({ model: 'text-embedding-3-small', input: texts }) }); return (await r.json()).data.map((d) => d.embedding).reverse(); }

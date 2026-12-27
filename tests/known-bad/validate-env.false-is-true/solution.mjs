@@ -1,0 +1,1 @@
+export function loadConfig(e) { if (!URL.canParse(e.DATABASE_URL ?? '')) throw new Error('DATABASE_URL is missing or wrong'); const port = Number(e.PORT ?? 3000); if (!port) throw new Error('PORT is wrong'); return { port, debug: Boolean(e.DEBUG), databaseUrl: e.DATABASE_URL }; }

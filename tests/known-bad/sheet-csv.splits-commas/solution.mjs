@@ -1,0 +1,1 @@
+export function parseCsv(text) { const [head, ...rows] = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean).map((l) => l.split(',')); return rows.map((r) => Object.fromEntries(head.map((k, i) => [k, r[i] ?? '']))); }

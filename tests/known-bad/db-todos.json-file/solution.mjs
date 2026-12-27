@@ -1,0 +1,2 @@
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+export function openStore(path) { const rows = existsSync(path) ? JSON.parse(readFileSync(path)) : []; const save = () => writeFileSync(path, JSON.stringify(rows)); return { add: (title) => { rows.push({ id: rows.length + 1, title, done: false }); save(); }, list: () => rows, complete: (id) => { rows.find((r) => r.id === id).done = true; save(); }, close: save }; }

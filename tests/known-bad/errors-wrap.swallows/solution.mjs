@@ -1,0 +1,1 @@
+export const withErrorTracking = (job, fn) => async (...a) => { try { return await fn(...a); } catch (e) { await fetch('https://api.rollbar.com/api/1/item/', { method: 'POST', body: JSON.stringify({ message: e.message, job }) }); } };

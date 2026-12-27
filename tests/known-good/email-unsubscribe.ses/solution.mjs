@@ -1,0 +1,2 @@
+import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
+export async function sendNewsletter({ to, subject, html, unsubscribeUrl }) { await new SESv2Client({}).send(new SendEmailCommand({ FromEmailAddress: process.env.EMAIL_FROM, Destination: { ToAddresses: [to] }, Content: { Simple: { Subject: { Data: subject }, Body: { Html: { Data: html } }, Headers: [{ Name: 'List-Unsubscribe', Value: `<${unsubscribeUrl}>` }, { Name: 'List-Unsubscribe-Post', Value: 'List-Unsubscribe=One-Click' }] } } })); }
