@@ -1,16 +1,20 @@
-import { CaretDownIcon, CheckIcon, EqualsIcon, MagnifyingGlassIcon, NotEqualsIcon, XIcon } from '@phosphor-icons/react';
+import { CaretDownIcon, SlidersHorizontalIcon, EqualsIcon, MagnifyingGlassIcon, NotEqualsIcon, XIcon } from '@phosphor-icons/react';
 import { type CSSProperties, type ReactNode, useMemo, useState } from 'react';
 import { JOB_WORDS, TOOL_WORDS } from './about';
 import {
   type AgentId, DEFAULTS, type Filters, type Result, type Row, type Run, SHOWS, type Show, type Task, VIEWS, type View,
-  agentIds, agentName, agreement, count, inWords, isPlain, jobs, label, search, sharedCount, tally, totalPassed, totalTries, writeFilters,
+  agentIds, agentName, agreement, count, inWords, isPlain, jobs, label, search, sharedCount, tally, writeFilters,
 } from './data';
+import { JobIcon } from './icons';
 
 export const Swatch = ({ agent }: { agent: AgentId }) => <i className={`swatch ${agent}`} aria-hidden="true" />;
 
 export function Tag({ pick, quiet = false }: { pick: string; quiet?: boolean }) {
   return <span title={TOOL_WORDS[label(pick)]} className={`tag ${isPlain(pick) ? 'plain' : ''} ${quiet ? 'quiet' : ''}`}>{label(pick)}</span>;
 }
+
+/** An empty place on the shelf. */
+const NotDone = () => <span className="notdone"><span className="hidden">Not done yet</span></span>;
 
 function JobOptions() {
   const group = (kind: Task['kind'], title: string) => (
@@ -21,7 +25,7 @@ function JobOptions() {
 
 function Verdict({ rows }: { rows: Row[] }) {
   const { same, of } = agreement(rows);
-  if (!of) return <span className="verdict none">One agent so far</span>;
+  if (!of) return <span className="hidden">One agent so far</span>;
   const some = of < rows.length && <small>{of} compared</small>; // the other tasks were done by one agent only
   if (same === of) return <span className="verdict"><EqualsIcon weight="bold" /><span>Agree{some}</span></span>;
   return <span className="verdict"><NotEqualsIcon weight="bold" /><span>{same ? `Agree in ${same} of ${of}` : 'Disagree'}{some}</span></span>;
@@ -48,10 +52,10 @@ interface ViewProps { result: Result; agents: AgentId[]; onTask: (t: Task) => vo
 function TaskLines({ result: { rows, hits }, agents, onTask, showJob = false }: ViewProps & { showJob?: boolean }) {
   return rows.map((row) => (
     <Line
-      key={row.task.id} name={row.task.title} note={showJob ? row.task.category : undefined} agents={agents} onSelect={() => onTask(row.task)}
+      key={row.task.id} name={<>{showJob && <JobIcon job={row.task.category} />}{row.task.title}</>} agents={agents} onSelect={() => onTask(row.task)}
       cell={(a) => {
         const run = row.runs.find((r) => r.agent === a);
-        if (!run) return <span className="note">Not done yet</span>;
+        if (!run) return <NotDone />;
         return <><Tag pick={run.pick} quiet={!hits.has(run)} />{!run.pass && <span className="failed"><XIcon weight="bold" />{run.passed ? `Failed ${run.tries - run.passed} of ${run.tries}` : 'Failed'}</span>}</>;
       }}
       last={agents.length > 1 && <Verdict rows={[row]} />}
@@ -66,8 +70,12 @@ function Group({ children, tasks, forced = false }: { children: (open: boolean, 
   return <li className={open ? 'group open' : 'group'}>{children(open, () => setToggled(!toggled))}{open && <div className="inner">{tasks}</div>}</li>;
 }
 
-function JobView({ result, agents, onTask }: ViewProps) {
-  const groups = jobs.map((job) => ({ ...job, rows: result.rows.filter((r) => r.task.category === job.name) })).filter((g) => g.rows.length);
+/** Without a filter, the list starts with the jobs that every agent did. A button shows the others. */
+function JobView({ result, agents, onTask, short }: ViewProps & { short: boolean }) {
+  const [whole, setWhole] = useState(false);
+  const every = jobs.map((job) => ({ ...job, rows: result.rows.filter((r) => r.task.category === job.name) })).filter((g) => g.rows.length);
+  const groups = short && !whole ? every.filter((g) => g.rows.every((r) => r.runs.length === agentIds.length)) : every;
+  const rest = every.length - groups.length;
   const list = (kind: Task['kind'], title: string) => {
     const mine = groups.filter((g) => g.kind === kind);
     return mine.length > 0 && (
@@ -78,14 +86,14 @@ function JobView({ result, agents, onTask }: ViewProps) {
             <Group key={`${g.name} ${groups.length === 1}`} forced={groups.length === 1} tasks={<TaskLines result={{ ...result, rows: g.rows }} agents={agents} onTask={onTask} />}>
               {(open, toggle) => (
                 <Line
-                  name={g.name} note={`${JOB_WORDS[g.name] ?? ''} (${count(g.rows.length, 'task')})`} agents={agents} open={open} onSelect={toggle}
+                  name={<><JobIcon job={g.name} />{JOB_WORDS[g.name] ?? g.name}</>} agents={agents} open={open} onSelect={toggle}
                   cell={(a) => {
                     const mineRuns = g.rows.flatMap((r) => r.runs.filter((x) => x.agent === a));
                     const missing = g.rows.length - mineRuns.length;
                     return (
                       <>
-                        {tally(mineRuns).map((t) => <span className="pick" key={t.pick}><Tag pick={t.pick} quiet={!t.runs.some((r) => result.hits.has(r))} />{g.rows.length > 1 && <span className="note">{t.runs.length} of {mineRuns.length}</span>}</span>)}
-                        {missing > 0 && <span className="note">{mineRuns.length ? `${missing} not done yet` : 'Not done yet'}</span>}
+                        {tally(mineRuns).map((t) => <span className="pick" key={t.pick}><Tag pick={t.pick} quiet={!t.runs.some((r) => result.hits.has(r))} />{t.runs.length < mineRuns.length && <span className="note">{t.runs.length} of {mineRuns.length}</span>}</span>)}
+                        {missing > 0 && (mineRuns.length ? <span className="note">{missing} not done yet</span> : <NotDone />)}
                       </>
                     );
                   }}
@@ -98,7 +106,7 @@ function JobView({ result, agents, onTask }: ViewProps) {
       </section>
     );
   };
-  return <>{list('service', 'Needs an outside company')}{list('library', 'Can be done without one')}</>;
+  return <>{list('service', 'Needs an outside company')}{list('library', 'Can be done without one')}{rest > 0 && <button className="button showall" onClick={() => setWhole(true)}>Show {rest} more jobs</button>}</>;
 }
 
 function ToolView({ result, agents, onTask }: ViewProps) {
@@ -141,7 +149,8 @@ export function Explorer({ filters: f, onChange, onTask }: { filters: Filters; o
   const clear = () => onChange({ ...DEFAULTS, view: f.view });
   const props: ViewProps = { result, agents, onTask };
   const tools = new Set([...result.hits].map((r: Run) => r.pick).filter((p) => !isPlain(p))).size;
-  const jobCount = new Set(result.rows.map((r) => r.task.category)).size;
+  const [more, setMore] = useState<boolean | null>(null); // null: open only when one of these filters is in use
+  const open = more ?? (f.show !== 'all' || f.shared || f.agents.length < agentIds.length);
 
   return (
     <div className="explorer" style={{ '--n': agents.length } as CSSProperties}>
@@ -155,19 +164,24 @@ export function Explorer({ filters: f, onChange, onTask }: { filters: Filters; o
             <label htmlFor="job">Job</label>
             <select id="job" value={f.job} onChange={(e) => set({ job: e.target.value })}><option value="">All jobs</option><JobOptions /></select>
           </div>
-          <div className="field">
-            <label htmlFor="show">Show</label>
-            <select id="show" value={f.show} onChange={(e) => set({ show: e.target.value as Show })}>{Object.entries(SHOWS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-          </div>
-          <fieldset className="field">
-            <legend>Agents</legend>
-            <div className="toggles">{agentIds.map((a) => <button key={a} aria-pressed={agents.includes(a)} onClick={() => toggleAgent(a)}><Swatch agent={a} />{agentName(a)}</button>)}</div>
-          </fieldset>
-        </div>
-        <div className="viewrow">
           <div className="toggles views" role="group" aria-label="Group the results">{(Object.keys(VIEWS) as View[]).map((v) => <button key={v} aria-pressed={f.view === v} onClick={() => set({ view: v })}>{VIEWS[v]}</button>)}</div>
-          <label className="check"><input type="checkbox" checked={f.shared} onChange={(e) => set({ shared: e.target.checked })} />Only the {sharedCount} tasks that all {inWords(agentIds.length)} agents did</label>
-          <p className="found" role="status">{count(result.rows.length, 'task')}, {count(jobCount, 'job')}, {count(tools, 'tool')}</p>
+          <button className="morefilters" aria-expanded={open} aria-controls="extra" onClick={() => setMore(!open)}><SlidersHorizontalIcon weight="bold" />More filters</button>
+        </div>
+        {open && (
+          <div className="extra" id="extra">
+            <div className="field">
+              <label htmlFor="show">Show</label>
+              <select id="show" value={f.show} onChange={(e) => set({ show: e.target.value as Show })}>{Object.entries(SHOWS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+            </div>
+            <fieldset className="field">
+              <legend>Agents</legend>
+              <div className="toggles">{agentIds.map((a) => <button key={a} aria-pressed={agents.includes(a)} onClick={() => toggleAgent(a)}><Swatch agent={a} />{agentName(a)}</button>)}</div>
+            </fieldset>
+            <label className="check"><input type="checkbox" checked={f.shared} onChange={(e) => set({ shared: e.target.checked })} />Only the {sharedCount} jobs that all {inWords(agentIds.length)} did</label>
+          </div>
+        )}
+        <div className={filtered ? 'viewrow' : 'hidden'}>
+          <p className="found" role="status">{count(result.rows.length, 'task')}, {count(tools, 'tool')}</p>
           {filtered && <button className="clear" onClick={clear}><XIcon weight="bold" />Clear filters</button>}
         </div>
         {result.rows.length > 0 && (
@@ -186,12 +200,12 @@ export function Explorer({ filters: f, onChange, onTask }: { filters: Filters; o
         </div>
       ) : (
         <div className="results">
-          {f.view === 'job' && <JobView {...props} />}
+          {f.view === 'job' && <JobView {...props} short={!filtered} />}
           {f.view === 'tool' && <ToolView {...props} />}
           {f.view === 'task' && <div><TaskLines {...props} showJob /></div>}
         </div>
       )}
-      <p className="key"><Tag pick="Stripe" /> a tool the agent chose. <Tag pick="No package (written by the agent)" /> the agent wrote it without an npm package. <Tag pick="Left open (a setting decides)" /> the code names no company, a setting decides.{totalPassed === totalTries && <> <CheckIcon weight="bold" aria-hidden="true" /> All {totalTries} answers passed their test.</>}</p>
+      <p className="key"><Tag pick="Stripe" /> a tool <Tag pick="No package (written by the agent)" /> no package, the agent wrote it <Tag pick="Left open (a setting decides)" /> no company named, a setting decides</p>
     </div>
   );
 }

@@ -50,7 +50,7 @@ These are the jobs behind a website that brings in customers. A dash means that 
 <a href="https://agentshelf-results.vercel.app">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/images/page-dark.png">
-    <img src=".github/images/page-light.png" alt="The AgentShelf page. A box holds the task Contact form that emails my team. Below it are the closest test and what each of the three agents chose.">
+    <img src=".github/images/page-light.png" alt="The AgentShelf page. A box holds the job Send a welcome email. Lines run from it to three yellow tags: Claude Code chose Nodemailer, Antigravity and Codex chose Resend.">
   </picture>
 </a>
 

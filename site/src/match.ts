@@ -67,21 +67,17 @@ export const myPick = (text: string, task?: Task) => {
   return MY_PICKS.find((p) => (!task && said(p.words)) || p.pairs?.some(([a, b]) => said(a) && said(b)) || (task && p.jobs.includes(task.category)));
 };
 
-const seconds = (r: Run) => `${Math.round(r.seconds)} seconds`;
-export const howItWent = (r: Run) => (r.tries > 1 ? `Passed ${r.passed} of ${r.tries}` : r.pass ? 'Passed' : 'Failed');
-
+export interface Verdict { best?: { agent: Run['agent']; why: 'Fastest' | 'Did best' }; line: string }
 /** What the tests can say about the best agent for a task. They never say more than was measured. */
-export function verdict({ runs }: Row): { head: string; text: string } {
+export function verdict({ runs }: Row): Verdict {
   const [first] = runs;
-  if (!first) return { head: 'Not tested yet', text: 'No agent has done this task.' };
-  const missing = agentIds.length - runs.length;
-  const rest = missing ? ` ${missing === agentIds.length - 1 ? 'The others have' : `${agentName(agentIds.find((a) => !runs.some((r) => r.agent === a))!)} has`} not done it yet.` : '';
-  if (runs.length === 1) return { head: `Only ${agentName(first.agent)} so far`, text: `It ${first.tries > 1 ? `passed ${first.passed} of ${first.tries} tries` : first.pass ? 'passed the test' : 'failed the test'}, in about ${seconds(first)}.${rest}` };
+  if (!first) return { line: 'No agent has done this job.' };
+  if (runs.length === 1) return { line: `Only ${agentName(first.agent)} has done this one.` };
   const rate = (r: Run) => r.passed / r.tries;
   const byRate = [...runs].sort((a, b) => rate(b) - rate(a) || a.seconds - b.seconds);
   const [best, second] = byRate as [Run, Run];
-  if (rate(best) > rate(second)) return { head: `Did best: ${agentName(best.agent)}`, text: `It passed ${best.passed} of ${best.tries}, more than the others.${rest}` };
-  if (rate(best) === 0) return { head: 'Nobody passed', text: `Every agent that tried it failed the test.${rest}` };
-  const equal = byRate.filter((r) => rate(r) === rate(best));
-  return { head: `Fastest: ${agentName(best.agent)}`, text: `${equal.length === agentIds.length ? `All ${inWords(equal.length)}` : `The ${inWords(equal.length)} that did it`} passed equally often, so the test shows no difference in quality.${rest}` };
+  if (rate(best) > rate(second)) return { best: { agent: best.agent, why: 'Did best' }, line: `It passed ${best.passed} of ${best.tries}, more than the others.` };
+  if (rate(best) === 0) return { line: 'All of them failed the test.' };
+  const equal = byRate.filter((r) => rate(r) === rate(best)).length;
+  return { best: { agent: best.agent, why: 'Fastest' }, line: `${equal === agentIds.length ? `All ${inWords(equal)}` : `The ${inWords(equal)} that did it`} passed, so the test shows no difference in quality.` };
 }

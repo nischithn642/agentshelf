@@ -22,6 +22,15 @@ export const TOOL_WORDS: Record<string, string> = {
   'Own code': 'The AI wrote it, with no ready-made package', 'Left open': 'The code names no company, a setting decides',
 };
 
+/** What sort of thing a tool is, in two or three words. */
+export const toolKind = (tool: string) => {
+  const says = TOOL_WORDS[tool] ?? '';
+  if (tool === 'Own code') return 'The AI wrote it';
+  if (tool === 'Left open') return 'You choose later';
+  if (says.includes('that Node.js includes')) return 'Built in';
+  return /free code/i.test(says) ? 'Free code' : says ? 'A company' : '';
+};
+
 /** Other words that people may search for. They are not shown on the page. */
 export const SEARCH_WORDS: Record<string, string> = {
   Email: 'mail newsletter', Payments: 'billing card checkout money', Messaging: 'sms phone chat', 'Error tracking': 'bugs crash monitoring logs',
@@ -51,7 +60,7 @@ export const TASK_WORDS: Record<string, string> = {
 
 /** My own choices. One without `jobs` has no test here. They come from daily use, not from the tests, and the page says so. */
 export const MY_PICKS: { name: string; jobs: string[]; words: string; pairs?: [string, string][]; pick: string; why: string }[] = [
-  { name: 'page speed', jobs: [], words: '', pairs: [['pagespeed lighthouse', 'pagespeed lighthouse'], ['speed slow fast faster quick quickly performance load loading heavy', 'website site page landing homepage']], pick: 'Codex', why: 'It is the one job that I give to Codex first.' },
-  { name: 'ads', jobs: ['Ads', 'AI pictures'], words: 'creative creatives poster banner advert', pick: 'Claude Code', why: 'Ideas and pictures stay in one chat, it can use real photos, and it checks its own work. For the pictures I connect it to Higgsfield.' },
-  { name: 'websites', jobs: ['Websites'], words: 'website websites landing homepage portfolio', pick: 'Claude Code', why: 'Its pages look better, it follows my playbook and it makes fewer mistakes. Codex is my backup and second opinion.' },
+  { name: 'page speed', jobs: [], words: '', pairs: [['pagespeed lighthouse', 'pagespeed lighthouse'], ['speed slow fast faster quick quickly performance load loading heavy', 'website site page landing homepage']], pick: 'Codex', why: 'The one job it gets first' },
+  { name: 'ads', jobs: ['Ads', 'AI pictures'], words: 'creative creatives poster banner advert', pick: 'Claude Code', why: 'Uses real photos and checks its own work, with Higgsfield for pictures' },
+  { name: 'websites', jobs: ['Websites'], words: 'website websites landing homepage portfolio', pick: 'Claude Code', why: 'Better design, fewer mistakes. Codex is my backup' },
 ];

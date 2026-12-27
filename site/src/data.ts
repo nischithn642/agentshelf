@@ -68,7 +68,7 @@ export function agreement(rows: Row[]) {
   const compared = rows.filter((r) => r.runs.length > 1);
   return { same: compared.filter(isSame).length, of: compared.length };
 }
-const isSame = (row: Row) => new Set(row.runs.map((r) => r.pick)).size === 1;
+export const isSame = (row: Row) => new Set(row.runs.map((r) => r.pick)).size === 1;
 
 export const VIEWS = { job: 'By job', tool: 'By tool', task: 'By task' } as const;
 export const SHOWS = {
@@ -135,5 +135,5 @@ export function writeFilters(f: Filters): string {
   return p.toString();
 }
 
-/** What still has to run. Empty when every agent has done every task. */
-export const unfinished = data.agents.filter((a) => a.runs < data.tasks.length).map((a) => `${a.name} has done ${a.runs} of ${data.tasks.length} tasks.`);
+/** True while some agent still has tasks to do. */
+export const unfinished = data.agents.some((a) => a.runs < data.tasks.length);

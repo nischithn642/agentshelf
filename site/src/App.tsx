@@ -1,4 +1,4 @@
-import { CheckIcon, GithubLogoIcon, WarningIcon, XIcon } from '@phosphor-icons/react';
+import { ArrowRightIcon, ChatTextIcon, CheckIcon, CodeIcon, FolderDashedIcon, GithubLogoIcon, type Icon, MagnifyingGlassIcon, TestTubeIcon, XIcon } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { TOOL_WORDS } from './about';
 import { Ask, MyPicks } from './Ask';
@@ -46,37 +46,55 @@ function TaskDetails({ task }: { task: Task }) {
   );
 }
 
-function FixCell({ side }: { side: FixSide }) {
+function FixSideView({ side, title, code }: { side: FixSide; title: string; code: string }) {
   return (
-    <td>
+    <figure>
+      <figcaption>{title}</figcaption>
+      <pre>{code}</pre>
+      <p className="score"><b>{side.firstPassed}</b> of {side.runs}</p>
       <span className="dots" aria-hidden="true">
-        {Array.from({ length: side.runs }, (_, i) => <span key={i} className={i < side.firstPassed ? 'unit' : 'unit fail'}>{i >= side.firstPassed && <XIcon weight="bold" />}</span>)}
+        {Array.from({ length: side.runs }, (_, i) => <span key={i} className={i < side.firstPassed ? 'unit' : 'unit fail'}>{i < side.firstPassed ? <CheckIcon weight="bold" /> : <XIcon weight="bold" />}</span>)}
       </span>
-      <b>{side.firstPassed} of {side.runs}</b> worked first time
-      <span className="sub">{side.importErrors} of {side.runs} hit the import error</span>
-    </td>
+    </figure>
   );
 }
 
 function DocsFixSection() {
   const fix = data.docsFix;
-  if (!fix) return null;
+  const [small, large] = [fix?.groups.find((g) => g.size === 'small'), fix?.groups.find((g) => g.size === 'large')];
+  if (!fix || !small) return null;
   return (
     <section className="fix" id="docs">
-      <h2>One docs change, before and after</h2>
-      <p className="lead">The README of the npm package <code>{fix.tool}</code> shows one import line. In Node.js projects that use modern modules, that line crashes. I gave {fix.agent} the same task with the README as published, and with that part corrected.</p>
+      <h2>One wrong line in the docs</h2>
+      <p className="lead">How often a small AI model got it right first time, before and after I fixed one line in the README of <code>{fix.tool}</code>.</p>
       <div className="sides">
-        <figure><figcaption>As published</figcaption><pre>{"import { datetime, RRule, RRuleSet, rrulestr } from 'rrule'"}</pre></figure>
-        <figure><figcaption>Corrected</figcaption><pre>{"import rrule from 'rrule'\nconst { datetime, RRule, RRuleSet, rrulestr } = rrule"}</pre></figure>
+        <FixSideView side={small.before} title="As published" code={"import { datetime, RRule, RRuleSet, rrulestr } from 'rrule'"} />
+        <ArrowRightIcon className="turn" weight="bold" aria-hidden="true" />
+        <FixSideView side={small.after} title="Fixed" code={"import rrule from 'rrule'\nconst { datetime, RRule, RRuleSet, rrulestr } = rrule"} />
       </div>
-      <table className="fixtable">
-        <thead><tr><th scope="col">Model</th><th scope="col">As published</th><th scope="col">Corrected</th></tr></thead>
-        <tbody>{fix.groups.map((g) => <tr key={g.model}><th scope="row">{g.size === 'small' ? 'Smaller' : 'Larger'}<span className="sub">{g.model}</span></th><FixCell side={g.before} /><FixCell side={g.after} /></tr>)}</tbody>
-      </table>
-      <p className="lead">The fix helped the smaller model write working code on its first try. For the larger model I could measure no difference. All {fix.groups.reduce((n, g) => n + g.before.runs + g.after.runs, 0)} runs ended with working code, and the fix saved no time. I have not sent this change to the owners of <code>{fix.tool}</code>.</p>
+      <details>
+        <summary>{large ? `A larger model gained nothing: ${large.before.firstPassed} of ${large.before.runs}, then ${large.after.firstPassed} of ${large.after.runs}` : 'More about this test'}</summary>
+        <p>In Node.js projects that use modern modules, the published line crashes. The models were {small.model}{large && ` and ${large.model}`}, both in {fix.agent}. All {fix.groups.reduce((n, g) => n + g.before.runs + g.after.runs, 0)} runs ended with working code, and the fix saved no time. I have not sent this change to the owners of <code>{fix.tool}</code>.</p>
+      </details>
     </section>
   );
 }
+
+/** One tick for each task: filled when the agent has done it. */
+const Progress = () => (
+  <div className="progress">
+    <p><b>Early results.</b> Only the same {sharedCount} jobs were done by all {inWords(agentIds.length)}.</p>
+    <ul>{data.agents.map((a) => <li key={a.id}><span><Swatch agent={a.id} />{a.name}</span><span className={`units ${a.id}`} aria-hidden="true">{data.tasks.map((t, i) => <i key={t.id} className={i < a.runs ? 'full' : ''} />)}</span><span><b>{a.runs}</b> of {data.tasks.length}</span></li>)}</ul>
+  </div>
+);
+
+const STEPS: [Icon, string, string][] = [
+  [FolderDashedIcon, 'Empty project', 'Nothing to copy from'],
+  [ChatTextIcon, 'One job', 'No tool is named'],
+  [CodeIcon, 'The AI builds it', 'Any tool, or its own code'],
+  [MagnifyingGlassIcon, 'Read its choice', 'From the code, not by an AI'],
+  [TestTubeIcon, 'Hidden test', 'Does the code work?'],
+];
 
 const workRuns = data.runs.filter((r) => workTasks.some((t) => t.id === r.task));
 const workAgents = [...new Set(workRuns.map((r) => agentName(r.agent)))].join(' and ');
@@ -103,49 +121,46 @@ export function App() {
     <>
       <header className="top">
         <a className="mark" href="#top">AgentShelf</a>
-        <nav><a href="#results">Results</a><a href="#findings">Findings</a>{data.docsFix && <a href="#docs">Docs test</a>}<a href="#method">Method</a><a href={REPO}><GithubLogoIcon weight="bold" /> Code</a></nav>
+        <nav><a href="#findings">Findings</a>{data.docsFix && <a href="#docs">Docs test</a>}<a href="#results">Results</a><a href="#method">Method</a><a href={REPO}><GithubLogoIcon weight="bold" /> Code</a></nav>
       </header>
 
       <main id="top">
         <section className="hero">
-          <div>
-            <h1>Which AI should build it, and with which tools?</h1>
-            <p className="what">When AI builds your app, it also decides who sends the emails, takes the payments and stores the files. I gave {inWords(agentIds.length)} AI coding agents the same jobs, noted what each one chose and tested the code.</p>
-            <dl className="why">
-              <div><dt>Building with AI?</dt><dd>Paste your task. See which AI did well on the closest test, and what it tends to choose.</dd></div>
-              <div><dt>Selling a tool?</dt><dd>See whether AI chooses you or a competitor.</dd></div>
-            </dl>
-          </div>
+          <h1>Which AI should build it, and with which tools?</h1>
+          <p className="what">I gave {inWords(agentIds.length)} AI coding agents {data.tasks.length} jobs and tested what they built.</p>
           <Ask onTask={openTask} />
-          <MyPicks />
         </section>
+
+        <Findings onShow={show} onTask={openTask} />
+        <MyPicks />
+        <DocsFixSection />
 
         <section id="results" className="aisle" ref={results}>
           <h2>Every job, side by side</h2>
-          {unfinished.length > 0 && <p className="unfinished"><WarningIcon weight="bold" /><span><b>Not finished.</b> {unfinished.join(' ')} All {inWords(agentIds.length)} did the same {sharedCount} tasks. Read this as early results, not a ranking.</span></p>}
+          {unfinished && <Progress />}
           <Explorer filters={filters} onChange={setFilters} onTask={openTask} />
         </section>
 
-        <Findings onShow={show} />
-        <DocsFixSection />
-
         <section id="method" className="method">
-          <h2>How it works, and what it cannot tell you</h2>
-          <div>
-            <p>A Python script gives each agent an empty project and one task. The task says what is needed and never names a tool. The agent may install any package, use any service, or write the code itself.</p>
-            <p>The choice comes from facts: the packages the code imports and the addresses it calls. No AI judges it. A hidden test then uses the code. For outside services, the test catches the request and checks that the right data would be sent.</p>
-          </div>
-          <ul>
-            <li>{totalPassed === totalTries ? `All ${totalTries} answers passed.` : `${totalPassed} of ${totalTries} answers passed.`} The tests show what agents choose. They are too easy to rank the agents by quality, and that includes the {workTasks.length} harder ones.</li>
-            <li>The first {data.tasks.length - workTasks.length} tasks ran once with each agent. A second run could choose differently. The {workTasks.length} harder tasks, from website, lead and ad work, ran 3 times each, so far only with {workAgents}. {sameEachTime && 'It chose the same tool every time.'}</li>
-            <li>For services, a pass means the right data was sent to the right place. No company received it, so none confirmed it.</li>
-            <li>All tasks are small Node.js projects that start empty. A real codebase would steer the choice.</li>
-            <li>I wrote the tasks and tests with help from Claude Code, which is also one of the agents. That could favour it. Both are in the repository, so you can check them.</li>
+          <h2>How it works</h2>
+          <ol className="steps">{STEPS.map(([Picture, title, text]) => <li key={title}><Picture aria-hidden="true" /><b>{title}</b><span className="note">{text}</span></li>)}</ol>
+          <h3>What it cannot tell you</h3>
+          <ul className="limits">
+            <li><b>Who is best.</b> {totalPassed === totalTries ? `All ${totalTries} answers passed.` : `${totalPassed} of ${totalTries} answers passed.`} The tests are too easy for a ranking.</li>
+            <li><b>What it picks next time.</b> Most jobs ran only once with each agent.</li>
+            <li><b>What it does in your project.</b> Every job started from an empty one.</li>
           </ul>
+          <details>
+            <summary>All the details</summary>
+            <p>A Python script gives each agent an empty project and one task. The agent may install any package, use any service, or write the code itself. The choice comes from the packages the code imports and the addresses it calls.</p>
+            <p>For outside services, the test catches the request and checks that the right data would be sent. No company received it, so none confirmed it.</p>
+            <p>The first {data.tasks.length - workTasks.length} tasks ran once with each agent. The {workTasks.length} harder ones, from website, lead and ad work, ran 3 times each, so far only with {workAgents}. {sameEachTime && 'It chose the same tool every time.'}</p>
+            <p>I wrote the tasks and tests with help from Claude Code, which is also one of the agents. That could favour it. Both are in the repository, so you can check them.</p>
           <dl>
             {data.agents.map((a) => <div key={a.id}><dt>{a.name}</dt><dd>{a.model}, {a.effort} effort, {count(a.runs, 'task')} in {count(a.tries, 'run')}, typically {Math.round(a.medianSeconds)} seconds each</dd></div>)}
             {data.from && <div><dt>Tested</dt><dd>{data.from === data.to ? data.from : `${data.from} to ${data.to}`}</dd></div>}
           </dl>
+          </details>
         </section>
       </main>
 
