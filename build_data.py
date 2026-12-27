@@ -26,7 +26,7 @@ def main():
     fix = ROOT / "results/docs-fix/summary.json"
     data = {
         "agents": agents, "from": dates[0] if dates else None, "to": dates[-1] if dates else None,
-        "tasks": [{k: t[k] for k in ("id", "category", "kind", "need")} for t in tasks],
+        "tasks": [{k: t[k] for k in ("id", "title", "category", "kind", "need")} for t in tasks],
         "runs": [{
             "agent": r["agent"], "task": r["task"], "category": r["category"], "kind": r["kind"], "pick": r["pick"], "pass": r["pass"],
             "reason": r["reason"], "packages": r["packages"], "sdk": r.get("uses_vendor_package", False), "seconds": r["seconds"], "web": r["web_lookups"],
