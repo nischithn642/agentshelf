@@ -2,6 +2,8 @@
 
 When AI builds your app, which tools does it pick, and does the code work?
 
+**See the results: https://agentshelf-results.vercel.app**
+
 People now ask AI to build their apps. The AI also decides which company sends the emails, takes the payments and stores the files. If you build with AI, you can see here what it tends to choose, and ask for something else before your app depends on it. If you sell a tool, you can see whether AI chooses you or a competitor.
 
 AgentShelf gives a coding agent an empty project and one task, 50 times. No task names a tool. A Python script reads the choice from the code, runs a hidden test, and saves one line per run.

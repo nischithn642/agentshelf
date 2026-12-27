@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite --port 5191 --strictPort",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --port 5192 --strictPort"
+    "preview": "vite preview --port 5192 --strictPort",
+    "deploy": "vercel deploy dist --prod --yes --project agentshelf-results"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.1",
