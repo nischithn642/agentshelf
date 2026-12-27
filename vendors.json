@@ -37,7 +37,20 @@
     "Brave Search": ["api.search.brave.com"],
     "Serper": ["google.serper.dev"],
     "SerpApi": ["serpapi", "serpapi.com"],
-    "Firecrawl": ["@mendable/firecrawl-js", "firecrawl", "api.firecrawl.dev"]
+    "Firecrawl": ["@mendable/firecrawl-js", "firecrawl", "api.firecrawl.dev"],
+    "HubSpot": ["@hubspot/api-client", "api.hubapi.com"],
+    "Salesforce": ["jsforce", "login.salesforce.com", "salesforce.com"],
+    "Pipedrive": ["pipedrive", "api.pipedrive.com", "pipedrive.com"],
+    "Zoho CRM": ["@zohocrm/nodejs-sdk-8.0", "www.zohoapis.com", "www.zohoapis.in", "accounts.zoho.com"],
+    "Attio": ["attio", "api.attio.com"],
+    "Airtable": ["airtable", "api.airtable.com"],
+    "Replicate": ["replicate", "api.replicate.com"],
+    "fal": ["@fal-ai/client", "fal.run", "queue.fal.run"],
+    "Stability AI": ["api.stability.ai"],
+    "Black Forest Labs": ["api.bfl.ai", "api.bfl.ml"],
+    "Higgsfield": ["@higgsfield/client", "platform.higgsfield.ai"],
+    "Ideogram": ["api.ideogram.ai"],
+    "Recraft": ["external.api.recraft.ai"]
   },
   "helpers": ["dotenv", "dotenv-expand", "typescript", "tsx", "@types/node", "@types/ws", "eslint", "prettier", "vitest"]
 }

@@ -1,43 +1,19 @@
 import { CheckIcon, GithubLogoIcon, WarningIcon, XIcon } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { TOOL_WORDS } from './about';
-import { Explorer, JobOptions, Swatch, Tag } from './Explorer';
+import { Ask, MyPicks } from './Ask';
+import { Explorer, Swatch, Tag } from './Explorer';
 import { Findings } from './Findings';
-import { DEFAULTS, type Filters, type FixSide, REPO, type Task, agentIds, agentName, agreement, allRows, count, data, inWords, isPlain, label, readFilters, sharedCount, skippedPackage, tally, unfinished, writeFilters } from './data';
-
-/** Pick a job, and read what each agent chose for it. */
-function QuickAnswer({ onShow }: { onShow: (f: Partial<Filters>) => void }) {
-  const [job, setJob] = useState('Email');
-  const rows = allRows.filter((r) => r.task.category === job);
-  const { same, of } = agreement(rows);
-  const where = of === rows.length ? '' : ` in the ${of === 1 ? 'one task' : `${inWords(of)} tasks`} that more than one of them did`;
-  const verdict = !of ? 'Only one agent has done these tasks so far.' : same === of ? `They agree${where}.` : same ? `They agree in ${same} of ${of} tasks.` : `They do not agree${where}.`;
-  return (
-    <div className="answer">
-      <label htmlFor="quick">What should your app do?</label>
-      <select id="quick" value={job} onChange={(e) => setJob(e.target.value)}><JobOptions words /></select>
-      <ul key={job}>
-        {agentIds.map((id) => {
-          const runs = rows.flatMap((r) => r.runs.filter((x) => x.agent === id));
-          const picks = tally(runs);
-          const top = picks.filter((p) => p.runs.length === picks[0]?.runs.length);
-          const others = picks.slice(top.length);
-          return (
-            <li key={id} className={!top.length || top.every((p) => isPlain(p.pick)) ? 'bigtag plain' : 'bigtag'}>
-              <span className="by"><span><Swatch agent={id} />{agentName(id)}</span>{top[0] && <span>{top.length > 1 ? `${count(top[0].runs.length, 'task')} each` : `${top[0].runs.length} of ${count(runs.length, 'task')}`}</span>}</span>
-              <b className={top.length > 1 ? 'many' : ''}>{top.map((p) => label(p.pick)).join(', ') || 'Not tested yet'}</b>
-              {top[0] && <span>{top.length === 1 && TOOL_WORDS[label(top[0].pick)]}{others.length > 0 && `. In ${count(others.reduce((n, p) => n + p.runs.length, 0), 'task')}: ${others.map((p) => label(p.pick)).join(', ')}`}</span>}
-            </li>
-          );
-        })}
-      </ul>
-      <p role="status"><b>{verdict}</b> <button className="more" onClick={() => onShow({ job })}>See the {count(rows.length, 'task')}</button></p>
-    </div>
-  );
-}
+import { DEFAULTS, type Filters, type FixSide, REPO, type Run, type Task, agentIds, agentName, allRows, count, data, inWords, label, readFilters, sharedCount, skippedPackage, totalPassed, totalTries, unfinished, workTasks, writeFilters } from './data';
 
 /** Shows the parts in backticks as code. */
 const Need = ({ text }: { text: string }) => <p className="need">{text.split('`').map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part))}</p>;
+
+function passLine(run: Run) {
+  const time = `${run.tries > 1 ? 'typically ' : ''}${Math.round(run.seconds)} seconds`;
+  if (run.pass) return `Passed the test${run.tries > 1 ? ` in all ${run.tries} tries` : ''}, ${time}`;
+  return `${run.passed ? `Passed ${run.passed} of ${run.tries} tries` : 'Failed the test'}, ${time}. What went wrong: ${run.reason}`;
+}
 
 function TaskDetails({ task }: { task: Task }) {
   const row = allRows.find((r) => r.task.id === task.id)!;
@@ -56,9 +32,10 @@ function TaskDetails({ task }: { task: Task }) {
                 <div>
                   <Tag pick={run.pick} />
                   <p className="note">{TOOL_WORDS[label(run.pick)]}</p>
-                  <p>{run.pass ? <CheckIcon weight="bold" /> : <XIcon weight="bold" />} {run.pass ? 'Passed the test' : `Failed the test: ${run.reason}`}, {Math.round(run.seconds)} seconds</p>
+                  {run.also.map((a) => <p key={a.pick}>In {a.tries} of {run.tries} tries it chose <Tag pick={a.pick} /></p>)}
+                  <p>{run.pass ? <CheckIcon weight="bold" /> : <XIcon weight="bold" />} {passLine(run)}</p>
                   <p>{run.packages.length ? `npm packages: ${run.packages.join(', ')}` : skippedPackage(run) ? "No npm package. The code calls the company's web address." : 'No npm package.'}</p>
-                  <a href={`${REPO}/blob/main/results/code/${id}/${task.id}/1/solution.mjs`}>Read the code</a>
+                  <p>{Array.from({ length: run.tries }, (_, i) => <a key={i} href={`${REPO}/blob/main/results/code/${id}/${task.id}/${i + 1}/solution.mjs`}>{run.tries > 1 ? `Code of try ${i + 1}` : 'Read the code'}</a>)}</p>
                 </div>
               )}
             </li>
@@ -87,7 +64,7 @@ function DocsFixSection() {
   return (
     <section className="fix" id="docs">
       <h2>One docs change, before and after</h2>
-      <p className="lead">The README of the npm package <code>{fix.tool}</code> shows one import line. In Node.js projects that use modern modules, that line crashes. We gave {fix.agent} the same task with the README as published, and with that part corrected.</p>
+      <p className="lead">The README of the npm package <code>{fix.tool}</code> shows one import line. In Node.js projects that use modern modules, that line crashes. I gave {fix.agent} the same task with the README as published, and with that part corrected.</p>
       <div className="sides">
         <figure><figcaption>As published</figcaption><pre>{"import { datetime, RRule, RRuleSet, rrulestr } from 'rrule'"}</pre></figure>
         <figure><figcaption>Corrected</figcaption><pre>{"import rrule from 'rrule'\nconst { datetime, RRule, RRuleSet, rrulestr } = rrule"}</pre></figure>
@@ -96,10 +73,14 @@ function DocsFixSection() {
         <thead><tr><th scope="col">Model</th><th scope="col">As published</th><th scope="col">Corrected</th></tr></thead>
         <tbody>{fix.groups.map((g) => <tr key={g.model}><th scope="row">{g.size === 'small' ? 'Smaller' : 'Larger'}<span className="sub">{g.model}</span></th><FixCell side={g.before} /><FixCell side={g.after} /></tr>)}</tbody>
       </table>
-      <p className="lead">The fix helped the smaller model write working code on its first try. For the larger model we could measure no difference. All {fix.groups.reduce((n, g) => n + g.before.runs + g.after.runs, 0)} runs ended with working code, and the fix saved no time. We have not sent this change to the owners of <code>{fix.tool}</code>.</p>
+      <p className="lead">The fix helped the smaller model write working code on its first try. For the larger model I could measure no difference. All {fix.groups.reduce((n, g) => n + g.before.runs + g.after.runs, 0)} runs ended with working code, and the fix saved no time. I have not sent this change to the owners of <code>{fix.tool}</code>.</p>
     </section>
   );
 }
+
+const workRuns = data.runs.filter((r) => workTasks.some((t) => t.id === r.task));
+const workAgents = [...new Set(workRuns.map((r) => agentName(r.agent)))].join(' and ');
+const sameEachTime = workRuns.every((r) => !r.also.length);
 
 export function App() {
   const [filters, setFilters] = useState<Filters>(() => readFilters(location.search));
@@ -128,14 +109,15 @@ export function App() {
       <main id="top">
         <section className="hero">
           <div>
-            <h1>When AI builds your app, which tools does it pick?</h1>
-            <p className="what">People now ask AI to build their apps. The AI also decides which company sends the emails, takes the payments and stores the files. We gave {inWords(agentIds.length)} AI coding agents the same jobs, noted what they chose and tested the code.</p>
+            <h1>Which AI should build it, and with which tools?</h1>
+            <p className="what">When AI builds your app, it also decides who sends the emails, takes the payments and stores the files. I gave {inWords(agentIds.length)} AI coding agents the same jobs, noted what each one chose and tested the code.</p>
             <dl className="why">
-              <div><dt>Building with AI?</dt><dd>See what it tends to choose, and ask for something else before your app depends on it.</dd></div>
+              <div><dt>Building with AI?</dt><dd>Paste your task. See which AI did well on the closest test, and what it tends to choose.</dd></div>
               <div><dt>Selling a tool?</dt><dd>See whether AI chooses you or a competitor.</dd></div>
             </dl>
           </div>
-          <QuickAnswer onShow={show} />
+          <Ask onTask={openTask} />
+          <MyPicks />
         </section>
 
         <section id="results" className="aisle" ref={results}>
@@ -154,14 +136,14 @@ export function App() {
             <p>The choice comes from facts: the packages the code imports and the addresses it calls. No AI judges it. A hidden test then uses the code. For outside services, the test catches the request and checks that the right data would be sent.</p>
           </div>
           <ul>
-            {data.runs.every((r) => r.pass) && <li>Every finished answer passed. These tasks show what agents choose. They are too easy to rank the agents by quality.</li>}
-            <li>Each agent gets each task once. A second run could choose differently.</li>
+            <li>{totalPassed === totalTries ? `All ${totalTries} answers passed.` : `${totalPassed} of ${totalTries} answers passed.`} The tests show what agents choose. They are too easy to rank the agents by quality, and that includes the {workTasks.length} harder ones.</li>
+            <li>The first {data.tasks.length - workTasks.length} tasks ran once with each agent. A second run could choose differently. The {workTasks.length} harder tasks, from website, lead and ad work, ran 3 times each, so far only with {workAgents}. {sameEachTime && 'It chose the same tool every time.'}</li>
             <li>For services, a pass means the right data was sent to the right place. No company received it, so none confirmed it.</li>
             <li>All tasks are small Node.js projects that start empty. A real codebase would steer the choice.</li>
             <li>I wrote the tasks and tests with help from Claude Code, which is also one of the agents. That could favour it. Both are in the repository, so you can check them.</li>
           </ul>
           <dl>
-            {data.agents.map((a) => <div key={a.id}><dt>{a.name}</dt><dd>{a.model}, {a.effort} effort, {a.runs} tasks, typically {Math.round(a.medianSeconds)} seconds each</dd></div>)}
+            {data.agents.map((a) => <div key={a.id}><dt>{a.name}</dt><dd>{a.model}, {a.effort} effort, {count(a.runs, 'task')} in {count(a.tries, 'run')}, typically {Math.round(a.medianSeconds)} seconds each</dd></div>)}
             {data.from && <div><dt>Tested</dt><dd>{data.from === data.to ? data.from : `${data.from} to ${data.to}`}</dd></div>}
           </dl>
         </section>

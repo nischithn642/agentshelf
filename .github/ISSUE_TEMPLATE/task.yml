@@ -1,0 +1,19 @@
+name: Request a task
+description: Suggest something that AI coding agents should be tested on
+title: "Task request: "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Please leave out names, keys and private code.
+  - type: textarea
+    id: task
+    attributes:
+      label: What should the AI build?
+      placeholder: Send a WhatsApp message to everyone who fills in my form
+    validations:
+      required: true
+  - type: textarea
+    id: works
+    attributes:
+      label: What must work, so that you call it done?
+      placeholder: One message for each person, also when they fill in the form twice

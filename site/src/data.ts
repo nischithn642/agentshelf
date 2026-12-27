@@ -2,18 +2,27 @@ import { JOB_WORDS, SEARCH_WORDS } from './about';
 import raw from './data.json';
 
 export type AgentId = 'claude' | 'antigravity' | 'codex';
-export interface Agent { id: AgentId; name: string; model: string; effort: string; runs: number; passed: number; medianSeconds: number }
-export interface Task { id: string; title: string; category: string; kind: 'service' | 'library'; need: string }
+export interface Agent { id: AgentId; name: string; model: string; effort: string; runs: number; tries: number; passed: number; medianSeconds: number }
+/** `work` marks the harder tasks from website, lead and ad work. They run several times. */
+export interface Task { id: string; title: string; category: string; kind: 'service' | 'library'; need: string; work: boolean }
+/** What one agent did in one task. `pick` is the tool it chose most often, `also` holds the others. */
 export interface Run {
-  agent: AgentId; task: string; category: string; kind: 'service' | 'library'; pick: string; pass: boolean; reason: string | null;
+  agent: AgentId; task: string; category: string; kind: 'service' | 'library'; pick: string; also: { pick: string; tries: number }[]; tries: number; passed: number; pass: boolean; reason: string | null;
   packages: string[]; sdk: boolean; seconds: number; web: number;
 }
 export interface FixSide { runs: number; firstPassed: number; importErrors: number; finalPassed: number; medianSeconds: number; medianTokens: number }
 export interface DocsFix { tool: string; task: string; agent: string; groups: { size: 'small' | 'large'; model: string; before: FixSide; after: FixSide }[] }
-interface Data { agents: Agent[]; from: string | null; to: string | null; tasks: Task[]; runs: Run[]; docsFix: DocsFix | null }
+interface Data { agents: Agent[]; from: string | null; to: string | null; tasks: Task[]; runs: Run[]; signs: Record<string, string[]>; docsFix: DocsFix | null }
 
 export const data = raw as unknown as Data;
 export const REPO = 'https://github.com/nischithn642/agentshelf';
+
+/** Opens a prefilled issue. Pasted code is left out, because issues are public. */
+export function requestLink(text: string, code: boolean, tools: string[]) {
+  const task = code ? `Code${tools.length ? ` that uses ${tools.join(', ')}` : ''}. What it should do: ` : text.trim().slice(0, 1500);
+  const title = code ? 'Task request' : `Task request: ${text.trim().replace(/\s+/g, ' ').slice(0, 70)}`;
+  return `${REPO}/issues/new?${new URLSearchParams({ template: 'task.yml', title, task })}`;
+}
 
 const NO_PACKAGE = 'No package (written by the agent)';
 export const LEFT_OPEN = 'Left open (a setting decides)';
@@ -30,6 +39,10 @@ export const usedNoPackage = (r: Run) => r.pick === NO_PACKAGE || r.pick.startsW
 /** A pick that names no product. The page draws it without the yellow label. */
 export const isPlain = (pick: string) => pick === NO_PACKAGE || pick === LEFT_OPEN;
 export const label = (pick: string) => (pick === NO_PACKAGE ? 'Own code' : pick === LEFT_OPEN ? 'Left open' : pick.replace(/ \(any mail server\)$/, ''));
+
+export const totalTries = data.agents.reduce((n, a) => n + a.tries, 0);
+export const totalPassed = data.agents.reduce((n, a) => n + a.passed, 0);
+export const workTasks = data.tasks.filter((t) => t.work);
 
 export const agentIds = data.agents.map((a) => a.id);
 export const agentName = (id: AgentId) => data.agents.find((a) => a.id === id)?.name ?? id;
@@ -72,7 +85,7 @@ export const DEFAULTS: Filters = { q: '', job: '', show: 'all', agents: agentIds
 
 const words = (q: string) => q.toLowerCase().split(/\s+/).filter(Boolean);
 const has = (text: string, q: string) => words(q).every((w) => text.toLowerCase().includes(w));
-const runText = (r: Run) => `${label(r.pick)} ${r.pick} ${r.packages.join(' ')}`;
+const runText = (r: Run) => `${[r.pick, ...r.also.map((a) => a.pick)].map((p) => `${label(p)} ${p}`).join(' ')} ${r.packages.join(' ')}`;
 
 /** A run is a hit when it is the reason that its task is shown. Other runs of the task stay visible, but quieter. */
 export interface Result { rows: Row[]; hits: Set<Run> }

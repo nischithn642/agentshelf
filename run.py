@@ -3,7 +3,7 @@
 Give each task to each agent in an empty project. Read the tool it chose from the code
 and package.json, run a hidden check on the result, and save one line per run.
 
-    python run.py --agents claude antigravity      all 50 tasks, once each
+    python run.py --agents claude antigravity      all 60 tasks, once each
     python run.py --agents codex --tasks pdf-merge  one task
     python run.py --recheck                         run the checks again on saved code
 """

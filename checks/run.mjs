@@ -20,7 +20,8 @@ setTimeout(() => finish(false, 'took longer than 25 seconds'), 25_000).unref();
 
 const services = await import('./services.mjs');
 const library = await import('./library.mjs');
-const check = services.default[task] ?? library.default[task];
+const work = await import('./work.mjs');
+const check = services.default[task] ?? library.default[task] ?? work.default[task];
 
 if (services.default[task]) {
   const { calls, fakeSetting, mailPort } = await import('./capture.mjs');

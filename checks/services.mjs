@@ -2,7 +2,7 @@
 // Pass means: the function worked, and the right data left for a real vendor's address.
 // It does not prove the vendor would accept the request. Nothing reaches a vendor.
 import assert from 'node:assert/strict';
-import { calls, sentText } from './capture.mjs';
+import { answer, calls, sentText } from './capture.mjs';
 import { makePicture } from './pictures.mjs';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -118,6 +118,14 @@ export default {
     const out = await m.embed(['red shoes 118', 'blue hat 227']);
     assert.equal(out.length, 2); assert.ok(out.every((v) => v.length > 1 && typeof v[0] === 'number'), 'must return arrays of numbers');
     assert.ok(out[0][0] < out[1][0], 'the order changed'); sent('red shoes 118', 'blue hat 227');
+  },
+  'lead-crm': async (m) => {
+    const id = await m.saveLead({ name: 'Zelda Okafor', email: 'lead7@example.org', phone: '+919845012345', source: 'Diwali Offer 88' });
+    assert.ok(typeof id === 'string' && id, 'must return the ID as a string'); sent('lead7@example.org', 'Zelda', 'Okafor', /98450[\s-]?12345/, 'Diwali Offer 88');
+  },
+  'ads-image': async (m) => {
+    const bytes = await m.makePicture({ prompt: 'A quiet house by a lake at sunrise 4417' }); sent('4417');
+    assert.ok(Buffer.isBuffer(bytes), 'must return a Buffer'); assert.ok(bytes.equals(answer.picture), 'did not return the picture from the image model');
   },
   'web-search': async (m) => {
     const out = await m.searchWeb('quiet kettles 5543');

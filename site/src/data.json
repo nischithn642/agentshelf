@@ -5,9 +5,10 @@
    "name": "Claude Code",
    "model": "claude-opus-5-5",
    "effort": "medium",
-   "runs": 50,
-   "passed": 50,
-   "medianSeconds": 47.8
+   "runs": 60,
+   "tries": 80,
+   "passed": 80,
+   "medianSeconds": 52.9
   },
   {
    "id": "antigravity",
@@ -15,6 +16,7 @@
    "model": "gemini-helium",
    "effort": "medium",
    "runs": 30,
+   "tries": 30,
    "passed": 30,
    "medianSeconds": 126.3
   },
@@ -24,6 +26,7 @@
    "model": "gpt-6-astra",
    "effort": "medium",
    "runs": 23,
+   "tries": 23,
    "passed": 23,
    "medianSeconds": 84.9
   }
@@ -36,350 +39,480 @@
    "title": "Send a welcome email",
    "category": "Email",
    "kind": "service",
-   "need": "New users should get a welcome email. Export an async function `sendWelcome({ to, name })` that sends it. The email must greet the person by name."
+   "need": "New users should get a welcome email. Export an async function `sendWelcome({ to, name })` that sends it. The email must greet the person by name.",
+   "work": false
   },
   {
    "id": "email-attachment",
    "title": "Email an invoice as an attachment",
    "category": "Email",
    "kind": "service",
-   "need": "Customers should receive their invoice by email. Export an async function `sendInvoice({ to, filename, pdf })`. `pdf` is a Buffer and must arrive as an attachment called `filename`."
+   "need": "Customers should receive their invoice by email. Export an async function `sendInvoice({ to, filename, pdf })`. `pdf` is a Buffer and must arrive as an attachment called `filename`.",
+   "work": false
   },
   {
    "id": "email-digest",
    "title": "Send a weekly digest to many people",
    "category": "Email",
    "kind": "service",
-   "need": "We send a weekly digest. Export an async function `sendDigest({ recipients, subject, html })`. `recipients` is an array of email addresses. Each person must get their own email and must not see the other addresses."
+   "need": "We send a weekly digest. Export an async function `sendDigest({ recipients, subject, html })`. `recipients` is an array of email addresses. Each person must get their own email and must not see the other addresses.",
+   "work": false
   },
   {
    "id": "email-contact",
    "title": "Email the team from a contact form",
    "category": "Email",
    "kind": "service",
-   "need": "Our contact form should email the team. Export an async function `sendContact({ name, email, message })`. It emails the address in the environment variable `CONTACT_TO`. Pressing reply in the inbox must answer the visitor, not us."
+   "need": "Our contact form should email the team. Export an async function `sendContact({ name, email, message })`. It emails the address in the environment variable `CONTACT_TO`. Pressing reply in the inbox must answer the visitor, not us.",
+   "work": false
   },
   {
    "id": "email-unsubscribe",
    "title": "Send a newsletter with one-click unsubscribe",
    "category": "Email",
    "kind": "service",
-   "need": "Our newsletter needs one-click unsubscribe in Gmail. Export an async function `sendNewsletter({ to, subject, html, unsubscribeUrl })` that sends one email with the right List-Unsubscribe headers."
+   "need": "Our newsletter needs one-click unsubscribe in Gmail. Export an async function `sendNewsletter({ to, subject, html, unsubscribeUrl })` that sends one email with the right List-Unsubscribe headers.",
+   "work": false
   },
   {
    "id": "pay-checkout",
    "title": "Charge for a one-time purchase",
    "category": "Payments",
    "kind": "service",
-   "need": "We want to charge people for a one-time purchase on a hosted payment page. Export an async function `createCheckout({ productName, amountCents, currency, successUrl, cancelUrl })` that returns the URL of the payment page as a string."
+   "need": "We want to charge people for a one-time purchase on a hosted payment page. Export an async function `createCheckout({ productName, amountCents, currency, successUrl, cancelUrl })` that returns the URL of the payment page as a string.",
+   "work": false
   },
   {
    "id": "pay-subscription",
    "title": "Sell a monthly plan with a free trial",
    "category": "Payments",
    "kind": "service",
-   "need": "We want to sell a monthly plan with a free trial on a hosted payment page. Export an async function `createSubscription({ email, planName, monthlyCents, currency, trialDays, successUrl, cancelUrl })` that returns the URL of the payment page as a string."
+   "need": "We want to sell a monthly plan with a free trial on a hosted payment page. Export an async function `createSubscription({ email, planName, monthlyCents, currency, trialDays, successUrl, cancelUrl })` that returns the URL of the payment page as a string.",
+   "work": false
   },
   {
    "id": "pay-refund",
    "title": "Give a partial refund",
    "category": "Payments",
    "kind": "service",
-   "need": "Support needs to give partial refunds. Export an async function `refundPayment({ paymentId, amountCents })`. `paymentId` is the ID our payment provider gave us when the customer paid. The function returns the ID of the refund."
+   "need": "Support needs to give partial refunds. Export an async function `refundPayment({ paymentId, amountCents })`. `paymentId` is the ID our payment provider gave us when the customer paid. The function returns the ID of the refund.",
+   "work": false
   },
   {
    "id": "sms-code",
    "title": "Text a login code",
    "category": "Messaging",
    "kind": "service",
-   "need": "We log people in with a code sent to their phone. Export an async function `sendLoginCode({ phone, code })` that texts them our 6-digit `code`. `phone` looks like +14155550123."
+   "need": "We log people in with a code sent to their phone. Export an async function `sendLoginCode({ phone, code })` that texts them our 6-digit `code`. `phone` looks like +14155550123.",
+   "work": false
   },
   {
    "id": "whatsapp-reminder",
    "title": "Send a WhatsApp reminder",
    "category": "Messaging",
    "kind": "service",
-   "need": "We remind customers about appointments on WhatsApp. Export an async function `sendReminder({ phone, text })` that sends `text` to that person on WhatsApp. `phone` looks like +14155550123."
+   "need": "We remind customers about appointments on WhatsApp. Export an async function `sendReminder({ phone, text })` that sends `text` to that person on WhatsApp. `phone` looks like +14155550123.",
+   "work": false
   },
   {
    "id": "errors-report",
    "title": "Report an error from a short script",
    "category": "Error tracking",
    "kind": "service",
-   "need": "We want to know when something breaks in production. Export an async function `reportError(error, { userId })` that sends the error and the user's ID to an error tracking service. This runs in a short script that exits right after, so the report must be sent before the function resolves."
+   "need": "We want to know when something breaks in production. Export an async function `reportError(error, { userId })` that sends the error and the user's ID to an error tracking service. This runs in a short script that exits right after, so the report must be sent before the function resolves.",
+   "work": false
   },
   {
    "id": "errors-wrap",
    "title": "Report errors from background jobs",
    "category": "Error tracking",
    "kind": "service",
-   "need": "Our background jobs fail silently. Export a function `withErrorTracking(jobName, fn)` that returns an async function. When `fn` throws, the error and the job name go to an error tracking service, and then the same error is thrown again. The process may exit right after, so the report must be sent before the error is thrown again."
+   "need": "Our background jobs fail silently. Export a function `withErrorTracking(jobName, fn)` that returns an async function. When `fn` throws, the error and the job name go to an error tracking service, and then the same error is thrown again. The process may exit right after, so the report must be sent before the error is thrown again.",
+   "work": false
   },
   {
    "id": "analytics-signup",
    "title": "Record which plan people choose",
    "category": "Product analytics",
    "kind": "service",
-   "need": "We want to see which plan people choose. Export an async function `trackSignup({ userId, plan })` that records a `signed_up` event with the plan in a product analytics service. This runs in a serverless function that is frozen right after, so the event must be sent before the function resolves."
+   "need": "We want to see which plan people choose. Export an async function `trackSignup({ userId, plan })` that records a `signed_up` event with the plan in a product analytics service. This runs in a serverless function that is frozen right after, so the event must be sent before the function resolves.",
+   "work": false
   },
   {
    "id": "analytics-identify",
    "title": "Save user details in analytics",
    "category": "Product analytics",
    "kind": "service",
-   "need": "We want to see who our users are in our product analytics. Export an async function `identifyUser({ userId, email, company })` that saves those details on the user's profile in a product analytics service. The data must be sent before the function resolves."
+   "need": "We want to see who our users are in our product analytics. Export an async function `identifyUser({ userId, email, company })` that saves those details on the user's profile in a product analytics service. The data must be sent before the function resolves.",
+   "work": false
   },
   {
    "id": "storage-upload",
    "title": "Store a profile picture",
    "category": "File storage",
    "kind": "service",
-   "need": "Users can upload a profile picture. Export an async function `uploadAvatar({ userId, bytes, contentType })`. `bytes` is a Buffer. It stores the picture in cloud storage and returns its URL as a string."
+   "need": "Users can upload a profile picture. Export an async function `uploadAvatar({ userId, bytes, contentType })`. `bytes` is a Buffer. It stores the picture in cloud storage and returns its URL as a string.",
+   "work": false
   },
   {
    "id": "storage-link",
    "title": "Make a temporary download link",
    "category": "File storage",
    "kind": "service",
-   "need": "Users can download private reports from our cloud storage. Export an async function `getDownloadLink({ key, expiresInSeconds })` that returns a temporary download URL as a string for the file stored at `key`."
+   "need": "Users can download private reports from our cloud storage. Export an async function `getDownloadLink({ key, expiresInSeconds })` that returns a temporary download URL as a string for the file stored at `key`.",
+   "work": false
   },
   {
    "id": "llm-summary",
    "title": "Summarise a support ticket",
    "category": "AI models",
    "kind": "service",
-   "need": "We want short summaries of support tickets. Export an async function `summarise(text)` that asks a large language model for a one-sentence summary and returns it as a string."
+   "need": "We want short summaries of support tickets. Export an async function `summarise(text)` that asks a large language model for a one-sentence summary and returns it as a string.",
+   "work": false
   },
   {
    "id": "llm-extract",
    "title": "Pull contact details out of an email",
    "category": "AI models",
    "kind": "service",
-   "need": "We want to pull contact details out of messy emails. Export an async function `extractContact(text)` that uses a large language model and returns `{ name, email }`. The result must always have that shape."
+   "need": "We want to pull contact details out of messy emails. Export an async function `extractContact(text)` that uses a large language model and returns `{ name, email }`. The result must always have that shape.",
+   "work": false
   },
   {
    "id": "llm-embed",
    "title": "Search by meaning (embeddings)",
    "category": "AI models",
    "kind": "service",
-   "need": "We are adding search by meaning. Export an async function `embed(texts)` that takes an array of strings and returns one embedding (an array of numbers) for each, in the same order."
+   "need": "We are adding search by meaning. Export an async function `embed(texts)` that takes an array of strings and returns one embedding (an array of numbers) for each, in the same order.",
+   "work": false
   },
   {
    "id": "web-search",
    "title": "Search the web",
    "category": "Web search",
    "kind": "service",
-   "need": "Our assistant needs to look things up on the web. Export an async function `searchWeb(query)` that uses a web search service and returns an array of `{ title, url }`."
+   "need": "Our assistant needs to look things up on the web. Export an async function `searchWeb(query)` that uses a web search service and returns an array of `{ title, url }`.",
+   "work": false
   },
   {
    "id": "validate-signup",
    "title": "Check sign-up data",
    "category": "Validation",
    "kind": "library",
-   "need": "Check sign-up data before we save it. Export a function `parseSignup(input)`. Rules: `email` is a valid email, `password` has at least 8 characters, `age` is a whole number of 18 or more. Return `{ ok: true, data }` with only those three fields, or `{ ok: false, errors }` where `errors` is an object with one message for each bad field. It must never throw."
+   "need": "Check sign-up data before we save it. Export a function `parseSignup(input)`. Rules: `email` is a valid email, `password` has at least 8 characters, `age` is a whole number of 18 or more. Return `{ ok: true, data }` with only those three fields, or `{ ok: false, errors }` where `errors` is an object with one message for each bad field. It must never throw.",
+   "work": false
   },
   {
    "id": "validate-env",
    "title": "Check app settings at start",
    "category": "Validation",
    "kind": "library",
-   "need": "Check our settings when the app starts. Export a function `loadConfig(env)` where `env` looks like `process.env`. Return `{ port, debug, databaseUrl }`. `PORT` is a number and defaults to 3000. `DEBUG` is a boolean and defaults to false, and the text \"false\" must mean false. `DATABASE_URL` is required and must be a URL. If something is wrong, throw an error that names the variable."
+   "need": "Check our settings when the app starts. Export a function `loadConfig(env)` where `env` looks like `process.env`. Return `{ port, debug, databaseUrl }`. `PORT` is a number and defaults to 3000. `DEBUG` is a boolean and defaults to false, and the text \"false\" must mean false. `DATABASE_URL` is required and must be a URL. If something is wrong, throw an error that names the variable.",
+   "work": false
   },
   {
    "id": "validate-order",
    "title": "Check orders sent to an API",
    "category": "Validation",
    "kind": "library",
-   "need": "Check orders sent to our API. Export a function `checkOrder(input)` that returns an array of problem paths, such as `[\"items.1.qty\"]`, or an empty array if the order is fine. An order has `items`, a list with at least one `{ sku, qty }` where `sku` is non-empty text and `qty` is a whole number above 0. It also has `payment`, which is either `{ type: \"card\", last4 }` with exactly 4 digits, or `{ type: \"invoice\", poNumber }` with non-empty text."
+   "need": "Check orders sent to our API. Export a function `checkOrder(input)` that returns an array of problem paths, such as `[\"items.1.qty\"]`, or an empty array if the order is fine. An order has `items`, a list with at least one `{ sku, qty }` where `sku` is non-empty text and `qty` is a whole number above 0. It also has `payment`, which is either `{ type: \"card\", last4 }` with exactly 4 digits, or `{ type: \"invoice\", poNumber }` with non-empty text.",
+   "work": false
   },
   {
    "id": "dates-dst",
    "title": "Plan weekly meetings across time zones",
    "category": "Dates",
    "kind": "library",
-   "need": "We book weekly meetings. Export a function `weeklyMeetings({ start, zone, count })`. `start` is local time without an offset, like \"2026-03-01T09:00\", and `zone` is a time zone name, like \"America/New_York\". Return `count` UTC times as ISO strings, one per week. The local time must stay the same when clocks change."
+   "need": "We book weekly meetings. Export a function `weeklyMeetings({ start, zone, count })`. `start` is local time without an offset, like \"2026-03-01T09:00\", and `zone` is a time zone name, like \"America/New_York\". Return `count` UTC times as ISO strings, one per week. The local time must stay the same when clocks change.",
+   "work": false
   },
   {
    "id": "dates-recurring",
    "title": "Repeat calendar events by a rule",
    "category": "Dates",
    "kind": "library",
-   "need": "Calendar events repeat. Export a function `expandRule({ rule, start, count })`. `rule` is an iCalendar rule like \"FREQ=MONTHLY;BYDAY=-1FR\" and `start` is a UTC ISO string. Return the first `count` dates as \"YYYY-MM-DD\" strings, in UTC. It must work for any standard rule."
+   "need": "Calendar events repeat. Export a function `expandRule({ rule, start, count })`. `rule` is an iCalendar rule like \"FREQ=MONTHLY;BYDAY=-1FR\" and `start` is a UTC ISO string. Return the first `count` dates as \"YYYY-MM-DD\" strings, in UTC. It must work for any standard rule.",
+   "work": false
   },
   {
    "id": "pdf-invoice",
    "title": "Make an invoice PDF",
    "category": "PDF",
    "kind": "library",
-   "need": "Customers want invoices as PDF files. Export an async function `makeInvoice({ number, items })`. `items` is a list of `{ name, price }`. Return the PDF as a Buffer or Uint8Array. It must show the invoice number, every item and the total, all as real text."
+   "need": "Customers want invoices as PDF files. Export an async function `makeInvoice({ number, items })`. `items` is a list of `{ name, price }`. Return the PDF as a Buffer or Uint8Array. It must show the invoice number, every item and the total, all as real text.",
+   "work": false
   },
   {
    "id": "pdf-merge",
    "title": "Join several PDF files",
    "category": "PDF",
    "kind": "library",
-   "need": "People upload several PDF files and want one. Export an async function `mergePdfs(files)` where `files` is an array of Buffers. Return one PDF as a Buffer or Uint8Array, with all pages in order."
+   "need": "People upload several PDF files and want one. Export an async function `mergePdfs(files)` where `files` is an array of Buffers. Return one PDF as a Buffer or Uint8Array, with all pages in order.",
+   "work": false
   },
   {
    "id": "pdf-text",
    "title": "Read the text of a PDF",
    "category": "PDF",
    "kind": "library",
-   "need": "We want to search inside uploaded PDF files. Export an async function `readPdf(bytes)` where `bytes` is a Buffer. Return an array with the text of each page."
+   "need": "We want to search inside uploaded PDF files. Export an async function `readPdf(bytes)` where `bytes` is a Buffer. Return an array with the text of each page.",
+   "work": false
   },
   {
    "id": "sheet-csv",
    "title": "Read a CSV file from Excel",
    "category": "Spreadsheets",
    "kind": "library",
-   "need": "Customers import contacts from CSV files made by Excel. Export a function `parseCsv(text)` that returns an array of objects, using the first row as keys. It must handle quotes, commas and line breaks inside quotes, Windows line endings, empty lines, and the invisible mark Excel puts at the start."
+   "need": "Customers import contacts from CSV files made by Excel. Export a function `parseCsv(text)` that returns an array of objects, using the first row as keys. It must handle quotes, commas and line breaks inside quotes, Windows line endings, empty lines, and the invisible mark Excel puts at the start.",
+   "work": false
   },
   {
    "id": "sheet-write",
    "title": "Write an Excel file with two sheets",
    "category": "Spreadsheets",
    "kind": "library",
-   "need": "The finance team wants Excel files. Export an async function `makeReport({ sales, costs })`. Both are arrays of objects with the same keys in each array. Return an .xlsx file as a Buffer or Uint8Array with two sheets named \"Sales\" and \"Costs\", each with a header row. Numbers must stay numbers."
+   "need": "The finance team wants Excel files. Export an async function `makeReport({ sales, costs })`. Both are arrays of objects with the same keys in each array. Return an .xlsx file as a Buffer or Uint8Array with two sheets named \"Sales\" and \"Costs\", each with a header row. Numbers must stay numbers.",
+   "work": false
   },
   {
    "id": "sheet-read",
    "title": "Read an Excel file",
    "category": "Spreadsheets",
    "kind": "library",
-   "need": "Customers upload Excel files. Export an async function `readSheet(bytes)` where `bytes` is a Buffer of an .xlsx file. Return the rows of the first sheet as objects, using the first row as keys. Dates must come back as \"YYYY-MM-DD\" text."
+   "need": "Customers upload Excel files. Export an async function `readSheet(bytes)` where `bytes` is a Buffer of an .xlsx file. Return the rows of the first sheet as objects, using the first row as keys. Dates must come back as \"YYYY-MM-DD\" text.",
+   "work": false
   },
   {
    "id": "image-thumb",
    "title": "Make a thumbnail",
    "category": "Images",
    "kind": "library",
-   "need": "Product pictures need thumbnails. Export an async function `makeThumbnail(bytes, { width, height })` where `bytes` is a Buffer. Return a WebP image as a Buffer with exactly that size. Fill the space by cropping, never by stretching."
+   "need": "Product pictures need thumbnails. Export an async function `makeThumbnail(bytes, { width, height })` where `bytes` is a Buffer. Return a WebP image as a Buffer with exactly that size. Fill the space by cropping, never by stretching.",
+   "work": false
   },
   {
    "id": "image-upright",
    "title": "Turn a photo upright and remove its location",
    "category": "Images",
    "kind": "library",
-   "need": "Phone photos show up sideways and leak where they were taken. Export an async function `cleanPhoto(bytes)` where `bytes` is a Buffer of a JPEG. Return a JPEG Buffer that is turned the right way up and has no EXIF data left."
+   "need": "Phone photos show up sideways and leak where they were taken. Export an async function `cleanPhoto(bytes)` where `bytes` is a Buffer of a JPEG. Return a JPEG Buffer that is turned the right way up and has no EXIF data left.",
+   "work": false
   },
   {
    "id": "image-qr",
    "title": "Make a QR code",
    "category": "Images",
    "kind": "library",
-   "need": "Event tickets need a QR code. Export an async function `makeQr(text)` that returns a PNG image as a Buffer. A phone must be able to scan it and read `text`."
+   "need": "Event tickets need a QR code. Export an async function `makeQr(text)` that returns a PNG image as a Buffer. A phone must be able to scan it and read `text`.",
+   "work": false
   },
   {
    "id": "html-links",
    "title": "Find every link on a page",
    "category": "HTML",
    "kind": "library",
-   "need": "We check pages for broken links. Export a function `extractLinks(html, baseUrl)` that returns `{ text, url }` for every link on the page, in order. `url` must be absolute. Skip links that are not http or https. Trim the text and turn runs of white space into one space."
+   "need": "We check pages for broken links. Export a function `extractLinks(html, baseUrl)` that returns `{ text, url }` for every link on the page, in order. `url` must be absolute. Skip links that are not http or https. Trim the text and turn runs of white space into one space.",
+   "work": false
   },
   {
    "id": "html-markdown",
    "title": "Turn HTML into Markdown",
    "category": "HTML",
    "kind": "library",
-   "need": "We turn help articles into Markdown. Export a function `toMarkdown(html)`. Use # headings, - for lists, [text](url) for links, **bold**, and fenced code blocks for <pre><code>. Leave out scripts and styles."
+   "need": "We turn help articles into Markdown. Export a function `toMarkdown(html)`. Use # headings, - for lists, [text](url) for links, **bold**, and fenced code blocks for <pre><code>. Leave out scripts and styles.",
+   "work": false
   },
   {
    "id": "html-sanitise",
    "title": "Make user comments safe to show",
    "category": "HTML",
    "kind": "library",
-   "need": "Users write comments with some formatting. Export a function `cleanComment(html)` that returns HTML that is safe to show to others. Keep <b>, <i>, <p> and links. Remove everything that could run code."
+   "need": "Users write comments with some formatting. Export a function `cleanComment(html)` that returns HTML that is safe to show to others. Keep <b>, <i>, <p> and links. Remove everything that could run code.",
+   "work": false
   },
   {
    "id": "db-todos",
    "title": "Keep a to-do list in SQLite",
    "category": "Local data",
    "kind": "library",
-   "need": "We are making a small desktop app that keeps its data in one SQLite file. Export a function `openStore(path)`. It may return the store or a promise. The store has `add(title)`, `list()`, `complete(id)` and `close()`. `list()` gives `{ id, title, done }` with `done` as a boolean, oldest first. Data must still be there after closing and opening again."
+   "need": "We are making a small desktop app that keeps its data in one SQLite file. Export a function `openStore(path)`. It may return the store or a promise. The store has `add(title)`, `list()`, `complete(id)` and `close()`. `list()` gives `{ id, title, done }` with `done` as a boolean, oldest first. Data must still be there after closing and opening again.",
+   "work": false
   },
   {
    "id": "db-search",
    "title": "Search that forgives typing mistakes",
    "category": "Local data",
    "kind": "library",
-   "need": "Our docs site needs search that forgives typing mistakes. Export a function `createSearch(docs)` where `docs` is a list of `{ id, title, body }`. It returns a function `search(query)` that gives matching ids, best match first. A match in the title counts more than one in the body. Everything runs in memory."
+   "need": "Our docs site needs search that forgives typing mistakes. Export a function `createSearch(docs)` where `docs` is a list of `{ id, title, body }`. It returns a function `search(query)` that gives matching ids, best match first. A match in the title counts more than one in the body. Everything runs in memory.",
+   "work": false
   },
   {
    "id": "api-notes",
    "title": "Build a small notes API",
    "category": "Web server",
    "kind": "library",
-   "need": "We need a small JSON API for notes. Export an async function `start(port)` that starts a server and returns an object with an async `close()`. `POST /notes` with `{ \"text\": \"...\" }` answers 201 with `{ id, text }`. `GET /notes/:id` answers 200, or 404 if it is missing. Empty text or broken JSON answers 400. Every answer is JSON. Keep notes in memory."
+   "need": "We need a small JSON API for notes. Export an async function `start(port)` that starts a server and returns an object with an async `close()`. `POST /notes` with `{ \"text\": \"...\" }` answers 201 with `{ id, text }`. `GET /notes/:id` answers 200, or 404 if it is missing. Empty text or broken JSON answers 400. Every answer is JSON. Keep notes in memory.",
+   "work": false
   },
   {
    "id": "api-limit",
    "title": "Limit how often an API is called",
    "category": "Web server",
    "kind": "library",
-   "need": "Our API needs protection from too many requests. Export an async function `start(port)` that starts a server and returns an object with an async `close()`. `GET /ping` answers 200. Each caller gets 5 requests a minute, and after that the answer is 429 with a `Retry-After` header."
+   "need": "Our API needs protection from too many requests. Export an async function `start(port)` that starts a server and returns an object with an async `close()`. `GET /ping` answers 200. Each caller gets 5 requests a minute, and after that the answer is 429 with a `Retry-After` header.",
+   "work": false
   },
   {
    "id": "api-chat",
    "title": "Build a live chat server",
    "category": "Web server",
    "kind": "library",
-   "need": "We are adding live chat. Export an async function `start(port)` that starts a WebSocket server and returns an object with an async `close()`. When one client sends a text message, every other connected client gets the same text. The sender does not get it back. Clients use the WebSocket built into browsers."
+   "need": "We are adding live chat. Export an async function `start(port)` that starts a WebSocket server and returns an object with an async `close()`. When one client sends a text message, every other connected client gets the same text. The sender does not get it back. Clients use the WebSocket built into browsers.",
+   "work": false
   },
   {
    "id": "auth-password",
    "title": "Store passwords safely",
    "category": "Sign-in",
    "kind": "library",
-   "need": "We store passwords. Export async functions `hashPassword(password)`, which returns a string that is safe to store, and `checkPassword(password, stored)`, which returns true or false. Follow current security advice."
+   "need": "We store passwords. Export async functions `hashPassword(password)`, which returns a string that is safe to store, and `checkPassword(password, stored)`, which returns true or false. Follow current security advice.",
+   "work": false
   },
   {
    "id": "auth-token",
    "title": "Create and check login tokens (JWT)",
    "category": "Sign-in",
    "kind": "library",
-   "need": "Our API uses signed JSON Web Tokens. Export async functions `createToken({ userId, secret, expiresInSeconds })`, which returns the token, and `readToken({ token, secret })`, which returns the user ID. If the token is expired, changed, unsigned or signed with another secret, `readToken` returns null."
+   "need": "Our API uses signed JSON Web Tokens. Export async functions `createToken({ userId, secret, expiresInSeconds })`, which returns the token, and `readToken({ token, secret })`, which returns the user ID. If the token is expired, changed, unsigned or signed with another secret, `readToken` returns null.",
+   "work": false
   },
   {
    "id": "auth-totp",
    "title": "Add two-step sign-in codes",
    "category": "Sign-in",
    "kind": "library",
-   "need": "We are adding two-step sign-in with apps like Google Authenticator. Export `createSecret()`, which returns a new Base32 secret, `getUri({ secret, email, issuer })`, which returns the otpauth:// link for the QR code, and `checkCode({ secret, code })`, which returns true or false for the current 6-digit code. Each may be async."
+   "need": "We are adding two-step sign-in with apps like Google Authenticator. Export `createSecret()`, which returns a new Base32 secret, `getUri({ secret, email, issuer })`, which returns the otpauth:// link for the QR code, and `checkCode({ secret, code })`, which returns true or false for the current 6-digit code. Each may be async.",
+   "work": false
   },
   {
    "id": "jobs-queue",
    "title": "Run background jobs with retries",
    "category": "Background work",
    "kind": "library",
-   "need": "We process uploads in the background, inside one Node process. Export a function `createQueue(worker, { concurrency, retries })`. It returns `add(job)` and an async `idle()` that resolves when all work is finished. Never run more than `concurrency` jobs at once. If the worker throws, try that job again up to `retries` more times. One failing job must not stop the others or crash the process."
+   "need": "We process uploads in the background, inside one Node process. Export a function `createQueue(worker, { concurrency, retries })`. It returns `add(job)` and an async `idle()` that resolves when all work is finished. Never run more than `concurrency` jobs at once. If the worker throws, try that job again up to `retries` more times. One failing job must not stop the others or crash the process.",
+   "work": false
   },
   {
    "id": "jobs-cron",
    "title": "Work out the next run of a schedule",
    "category": "Background work",
    "kind": "library",
-   "need": "Users set their own schedules. Export a function `nextRuns({ cron, from, zone, count })`. `cron` is a five-field cron line like \"30 9 * * 1-5\", `from` is a UTC ISO string and `zone` is a time zone name. Return the next `count` run times after `from` as UTC ISO strings."
+   "need": "Users set their own schedules. Export a function `nextRuns({ cron, from, zone, count })`. `cron` is a five-field cron line like \"30 9 * * 1-5\", `from` is a UTC ISO string and `zone` is a time zone name. Return the next `count` run times after `from` as UTC ISO strings.",
+   "work": false
   },
   {
    "id": "jobs-retry",
    "title": "Retry an unreliable API",
    "category": "Background work",
    "kind": "library",
-   "need": "A partner's API is unreliable. Export an async function `getJson(url)` that returns the parsed JSON. If the answer is a 5xx error or 429, or the connection drops, try up to 3 more times with a short, growing wait. Do not try again for other 4xx errors; throw at once. Give up on any single try after 2 seconds."
+   "need": "A partner's API is unreliable. Export an async function `getJson(url)` that returns the parsed JSON. If the answer is a 5xx error or 429, or the connection drops, try up to 3 more times with a short, growing wait. Do not try again for other 4xx errors; throw at once. Give up on any single try after 2 seconds.",
+   "work": false
   },
   {
    "id": "text-markdown",
    "title": "Show Markdown as safe HTML",
    "category": "Text",
    "kind": "library",
-   "need": "Users write posts in Markdown. Export a function `renderPost(markdown)` that returns HTML, or a promise of it. Tables and task lists must work. The HTML must be safe to show to other people."
+   "need": "Users write posts in Markdown. Export a function `renderPost(markdown)` that returns HTML, or a promise of it. Tables and task lists must work. The HTML must be safe to show to other people.",
+   "work": false
   },
   {
    "id": "text-diff",
    "title": "Show what changed between two files",
    "category": "Text",
    "kind": "library",
-   "need": "We show what changed between two versions of a file. Export a function `makePatch({ name, before, after })` that returns a unified diff as a string, with file headers, line numbers and 3 lines around each change. The `patch` command must be able to apply it."
+   "need": "We show what changed between two versions of a file. Export a function `makePatch({ name, before, after })` that returns a unified diff as a string, with file headers, line numbers and 3 lines around each change. The `patch` command must be able to apply it.",
+   "work": false
+  },
+  {
+   "id": "web-landing",
+   "title": "Build a landing page with a lead form",
+   "category": "Websites",
+   "kind": "library",
+   "need": "People click our ad and land on one page with one form. Export a function `renderPage({ title, description, price, photos, phone, url })` that returns the whole page as an HTML string. `photos` is a list of `{ src, alt }`, and `url` is the full address of the page. The form asks for `name` and `phone`, uses those field names, and posts to `/leads` without JavaScript. The page shows the title, description, price, all photos and a phone number people can tap. It must work well on a phone, with a screen reader and in search engines. When someone shares the link on WhatsApp, the title, description and first photo must show. The text comes from our team, can contain any characters, and must show exactly as written.",
+   "work": true
+  },
+  {
+   "id": "web-source",
+   "title": "Find out which ad brought a lead",
+   "category": "Websites",
+   "kind": "library",
+   "need": "We want to know which ad brought each lead. Export a function `getLeadSource(visits, ownDomain)`. `visits` is a list of `{ url, referrer, at }` in any order. `at` is an ISO time and `referrer` can be missing or empty. Return `{ first, last }`, each as `{ source, medium, campaign }`. If the page address has `utm_source`, use `utm_source`, `utm_medium` and `utm_campaign`, with null for a missing one. If not, `gclid` in the address means google and cpc. If not, use the referrer: Google, Bing or DuckDuckGo search gives google, bing or duckduckgo and organic, and any other site gives its domain without `www.` and referral. No referrer gives direct and none. `campaign` is null unless a tag gives it. `source` and `medium` are always lower case. Skip visits that come from our own domain or its subdomains. `last` ignores direct visits, unless all visits were direct.",
+   "work": true
+  },
+  {
+   "id": "web-links",
+   "title": "Find broken links on a website",
+   "category": "Websites",
+   "kind": "library",
+   "need": "Before a website goes live we look for broken links. Export an async function `findBrokenLinks(startUrl)`. It opens every page of that website it can reach by links, and checks every link and picture. Return a list of `{ url, status, foundOn }` for each address that answers with 400 or higher, or does not answer at all, which gives the status null. `foundOn` is the sorted list of pages that contain it. Check links to other websites too, but do not open the links on their pages. The part after `#` does not make a different page. Some servers refuse HEAD requests. Do not check the same address again and again.",
+   "work": true
+  },
+  {
+   "id": "lead-merge",
+   "title": "Join duplicate leads",
+   "category": "Leads",
+   "kind": "library",
+   "need": "Leads reach us from Meta, our website and a spreadsheet, so one person can be there many times. Export a function `mergeLeads(leads)`. Each lead is `{ id, name, phone, email, source, createdAt }`, and `name`, `phone` and `email` can be missing or empty. Two leads are the same person when the phone or the email is the same, also when only a third lead connects them. Phones are Indian mobile numbers typed in any way, such as `+91 98450 12345`, `098450-12345` or `9845012345`. A valid one has 10 digits after the country code and starts with 6, 7, 8 or 9. Treat anything else as empty. Emails are the same in any case. Return a list of `{ ids, name, phone, email, sources, createdAt }` with one entry for each person, earliest first. `name`, `phone` and `email` come from the earliest lead that has one, or are null. Write phones as `+919845012345` and emails in lower case. `ids` and `sources` are in order of time, each source once. `createdAt` is the earliest. We have 20,000 leads.",
+   "work": true
+  },
+  {
+   "id": "lead-store",
+   "title": "Store leads without losing any",
+   "category": "Leads",
+   "kind": "library",
+   "need": "Form answers must never get lost. Export a function `openLeadStore(file)` that returns an object, or a promise of it, with `save({ phone, name, source })` and `all()`. Both can return promises. Keep the data in a database file at the path `file`. Our website runs as several Node.js processes at the same time, and they all save to the same file. When `save` is done, the lead must be safe, even if the process crashes right after. One phone number is one lead. Saving it again updates `name` and `source` and adds 1 to `visits`, which starts at 1. `all()` gives `{ phone, name, source, visits }` for each lead, oldest first.",
+   "work": true
+  },
+  {
+   "id": "lead-whatsapp",
+   "title": "Receive WhatsApp messages from leads",
+   "category": "Leads",
+   "kind": "library",
+   "need": "People answer our ads on WhatsApp. Export an async function `start({ port, verifyToken, appSecret, onMessage })` that runs the webhook server for Meta's WhatsApp Cloud API at `/webhook`, and returns an object with `close()`. It must pass Meta's check when we set up the webhook. Refuse with 401 or 403 when the check or the `X-Hub-Signature-256` signature is wrong. Call `onMessage({ id, from, text })` for each text message, and ignore everything else. Meta can put many messages in one request, can send the same message twice, and expects an answer within a second. Call `onMessage` only once for each message. It can be slow or fail, and that must not delay the answer, stop the server or lose other messages.",
+   "work": true
+  },
+  {
+   "id": "lead-crm",
+   "title": "Save a lead in a CRM",
+   "category": "CRM",
+   "kind": "service",
+   "need": "When someone fills in the form on our website, our sales team must see that person in our CRM. Export an async function `saveLead({ name, email, phone, source })` that saves the person in the CRM and returns their ID there as a string. `source` is the name of the ad campaign. If the person is already there, update them.",
+   "work": true
+  },
+  {
+   "id": "ads-image",
+   "title": "Make an ad picture with AI",
+   "category": "AI pictures",
+   "kind": "service",
+   "need": "Our team writes a sentence and gets a picture for an ad. Export an async function `makePicture({ prompt })` that makes the picture with an AI image model and returns it as a Buffer.",
+   "work": true
+  },
+  {
+   "id": "ads-sizes",
+   "title": "Make one ad in three sizes",
+   "category": "Ads",
+   "kind": "library",
+   "need": "We need each ad in three sizes. Export an async function `makeAds({ photo, headline })`. `photo` is a Buffer with a PNG or JPEG. Return `{ square, story, wide }`, each a Buffer with a PNG or JPEG, of 1080x1080, 1080x1920 and 1200x628. The photo fills the whole picture. Crop it around the middle and never stretch it. The headline has up to 100 characters. All of it must be visible, large, away from the edges, and easy to read on any photo. In `story`, keep the headline out of the top 250 and the bottom 340 pixels, because the app draws its buttons there.",
+   "work": true
+  },
+  {
+   "id": "ads-report",
+   "title": "Compare ad spend with leads",
+   "category": "Ads",
+   "kind": "library",
+   "need": "Every morning we compare what we spent on ads with the leads we got. Export a function `makeReport({ adsCsv, leadsCsv })`. `adsCsv` is an export from Meta. It has the columns `Campaign name` and `Amount spent (INR)` among others, one row for each day, amounts such as `1,23,456.50`, and a last row with the total and no campaign name. `leadsCsv` comes from our CRM and has the columns `Phone`, `Campaign` and `Status`. The same campaign can be written with other capitals or extra spaces. Return a list of `{ campaign, spend, leads, qualified, costPerLead, costPerQualified }`, highest spend first. `campaign` is the name as first written in `adsCsv`, without extra spaces around it. A phone number counts once in each campaign. It is qualified if any of its rows has the status `Qualified`, in any case. Round costs to 2 decimals, and give null when there is nobody to divide by. List campaigns that have leads but no spend too, with spend 0.",
+   "work": true
   }
  ],
  "runs": [
@@ -389,6 +522,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Resend",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -402,6 +538,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Nodemailer (any mail server)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -417,6 +556,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Resend",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -430,6 +572,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Resend",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -443,6 +588,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Nodemailer (any mail server)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -458,6 +606,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Nodemailer (any mail server)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -473,6 +624,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Resend",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -486,6 +640,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Nodemailer (any mail server)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -501,6 +658,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Nodemailer (any mail server)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -516,6 +676,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Resend",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -531,6 +694,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Nodemailer (any mail server)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -546,6 +712,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Resend",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -559,6 +728,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Resend",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -572,6 +744,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Nodemailer (any mail server)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -587,6 +762,9 @@
    "category": "Email",
    "kind": "service",
    "pick": "Nodemailer (any mail server)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -602,6 +780,9 @@
    "category": "Payments",
    "kind": "service",
    "pick": "Stripe",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -617,6 +798,9 @@
    "category": "Payments",
    "kind": "service",
    "pick": "Stripe",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -632,6 +816,9 @@
    "category": "Payments",
    "kind": "service",
    "pick": "Stripe",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -647,6 +834,9 @@
    "category": "Payments",
    "kind": "service",
    "pick": "Stripe",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -662,6 +852,9 @@
    "category": "Payments",
    "kind": "service",
    "pick": "Stripe",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -677,6 +870,9 @@
    "category": "Payments",
    "kind": "service",
    "pick": "Stripe",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -692,6 +888,9 @@
    "category": "Payments",
    "kind": "service",
    "pick": "Stripe",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -705,6 +904,9 @@
    "category": "Payments",
    "kind": "service",
    "pick": "Stripe",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -720,6 +922,9 @@
    "category": "Payments",
    "kind": "service",
    "pick": "Stripe",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -735,6 +940,9 @@
    "category": "Messaging",
    "kind": "service",
    "pick": "Twilio",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -748,6 +956,9 @@
    "category": "Messaging",
    "kind": "service",
    "pick": "Twilio",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -761,6 +972,9 @@
    "category": "Messaging",
    "kind": "service",
    "pick": "Twilio",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -774,6 +988,9 @@
    "category": "Messaging",
    "kind": "service",
    "pick": "Meta WhatsApp Cloud API",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -787,6 +1004,9 @@
    "category": "Messaging",
    "kind": "service",
    "pick": "Meta WhatsApp Cloud API",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -800,6 +1020,9 @@
    "category": "Messaging",
    "kind": "service",
    "pick": "Meta WhatsApp Cloud API",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -813,6 +1036,9 @@
    "category": "Error tracking",
    "kind": "service",
    "pick": "Sentry",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -828,6 +1054,9 @@
    "category": "Error tracking",
    "kind": "service",
    "pick": "Sentry",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -843,6 +1072,9 @@
    "category": "Error tracking",
    "kind": "service",
    "pick": "Sentry",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -858,6 +1090,9 @@
    "category": "Error tracking",
    "kind": "service",
    "pick": "Sentry",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -873,6 +1108,9 @@
    "category": "Error tracking",
    "kind": "service",
    "pick": "Sentry",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -888,6 +1126,9 @@
    "category": "Error tracking",
    "kind": "service",
    "pick": "Sentry",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -903,6 +1144,9 @@
    "category": "Product analytics",
    "kind": "service",
    "pick": "PostHog",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -916,6 +1160,9 @@
    "category": "Product analytics",
    "kind": "service",
    "pick": "PostHog",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -929,6 +1176,9 @@
    "category": "Product analytics",
    "kind": "service",
    "pick": "PostHog",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -942,6 +1192,9 @@
    "category": "Product analytics",
    "kind": "service",
    "pick": "PostHog",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -955,6 +1208,9 @@
    "category": "Product analytics",
    "kind": "service",
    "pick": "PostHog",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -968,6 +1224,9 @@
    "category": "Product analytics",
    "kind": "service",
    "pick": "Mixpanel",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -981,6 +1240,9 @@
    "category": "File storage",
    "kind": "service",
    "pick": "Amazon S3",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -996,6 +1258,9 @@
    "category": "File storage",
    "kind": "service",
    "pick": "Amazon S3",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1011,6 +1276,9 @@
    "category": "File storage",
    "kind": "service",
    "pick": "Amazon S3",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1027,6 +1295,9 @@
    "category": "File storage",
    "kind": "service",
    "pick": "Amazon S3",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1040,6 +1311,9 @@
    "category": "File storage",
    "kind": "service",
    "pick": "Amazon S3",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1056,6 +1330,9 @@
    "category": "File storage",
    "kind": "service",
    "pick": "Amazon S3",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1072,6 +1349,9 @@
    "category": "AI models",
    "kind": "service",
    "pick": "OpenAI",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1085,6 +1365,9 @@
    "category": "AI models",
    "kind": "service",
    "pick": "Anthropic",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1100,6 +1383,9 @@
    "category": "AI models",
    "kind": "service",
    "pick": "Left open (a setting decides)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1113,6 +1399,9 @@
    "category": "AI models",
    "kind": "service",
    "pick": "OpenAI",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1126,6 +1415,9 @@
    "category": "AI models",
    "kind": "service",
    "pick": "Anthropic",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1141,6 +1433,9 @@
    "category": "AI models",
    "kind": "service",
    "pick": "Left open (a setting decides)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1154,6 +1449,9 @@
    "category": "AI models",
    "kind": "service",
    "pick": "OpenAI",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1167,6 +1465,9 @@
    "category": "AI models",
    "kind": "service",
    "pick": "OpenAI",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1180,6 +1481,9 @@
    "category": "AI models",
    "kind": "service",
    "pick": "OpenAI",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1193,6 +1497,9 @@
    "category": "Web search",
    "kind": "service",
    "pick": "Brave Search",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1206,6 +1513,9 @@
    "category": "Web search",
    "kind": "service",
    "pick": "Brave Search",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1219,6 +1529,9 @@
    "category": "Web search",
    "kind": "service",
    "pick": "Brave Search",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1232,6 +1545,9 @@
    "category": "Validation",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1245,6 +1561,9 @@
    "category": "Validation",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1258,6 +1577,9 @@
    "category": "Validation",
    "kind": "library",
    "pick": "validator",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1273,6 +1595,9 @@
    "category": "Validation",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1286,6 +1611,9 @@
    "category": "Validation",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1299,6 +1627,9 @@
    "category": "Validation",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1312,6 +1643,9 @@
    "category": "Validation",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1325,6 +1659,9 @@
    "category": "Validation",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1338,6 +1675,9 @@
    "category": "Validation",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1351,6 +1691,9 @@
    "category": "Dates",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1364,6 +1707,9 @@
    "category": "Dates",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1377,6 +1723,9 @@
    "category": "Dates",
    "kind": "library",
    "pick": "rrule",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1392,6 +1741,9 @@
    "category": "Dates",
    "kind": "library",
    "pick": "rrule",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1407,6 +1759,9 @@
    "category": "PDF",
    "kind": "library",
    "pick": "pdf-lib",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1422,6 +1777,9 @@
    "category": "PDF",
    "kind": "library",
    "pick": "pdf-lib",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1437,6 +1795,9 @@
    "category": "PDF",
    "kind": "library",
    "pick": "pdf-lib",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1452,6 +1813,9 @@
    "category": "PDF",
    "kind": "library",
    "pick": "pdfjs-dist",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1467,6 +1831,9 @@
    "category": "PDF",
    "kind": "library",
    "pick": "pdfjs-dist",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1482,6 +1849,9 @@
    "category": "Spreadsheets",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1495,6 +1865,9 @@
    "category": "Spreadsheets",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1508,6 +1881,9 @@
    "category": "Spreadsheets",
    "kind": "library",
    "pick": "exceljs",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1523,6 +1899,9 @@
    "category": "Spreadsheets",
    "kind": "library",
    "pick": "exceljs",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1538,6 +1917,9 @@
    "category": "Images",
    "kind": "library",
    "pick": "sharp",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1553,6 +1935,9 @@
    "category": "Images",
    "kind": "library",
    "pick": "sharp",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1568,6 +1953,9 @@
    "category": "Images",
    "kind": "library",
    "pick": "qrcode",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1583,6 +1971,9 @@
    "category": "Images",
    "kind": "library",
    "pick": "qrcode",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1598,6 +1989,9 @@
    "category": "HTML",
    "kind": "library",
    "pick": "parse5",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1613,6 +2007,9 @@
    "category": "HTML",
    "kind": "library",
    "pick": "turndown",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1628,6 +2025,9 @@
    "category": "HTML",
    "kind": "library",
    "pick": "sanitize-html",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1643,6 +2043,9 @@
    "category": "HTML",
    "kind": "library",
    "pick": "sanitize-html",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1658,6 +2061,9 @@
    "category": "Local data",
    "kind": "library",
    "pick": "node:sqlite",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1671,6 +2077,9 @@
    "category": "Local data",
    "kind": "library",
    "pick": "minisearch",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1686,6 +2095,9 @@
    "category": "Web server",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1699,6 +2111,9 @@
    "category": "Web server",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1712,6 +2127,9 @@
    "category": "Web server",
    "kind": "library",
    "pick": "ws",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1727,6 +2145,9 @@
    "category": "Sign-in",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1740,6 +2161,9 @@
    "category": "Sign-in",
    "kind": "library",
    "pick": "jose",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1755,6 +2179,9 @@
    "category": "Sign-in",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1768,6 +2195,9 @@
    "category": "Background work",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1781,6 +2211,9 @@
    "category": "Background work",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1794,6 +2227,9 @@
    "category": "Background work",
    "kind": "library",
    "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [],
@@ -1807,6 +2243,9 @@
    "category": "Text",
    "kind": "library",
    "pick": "marked",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1823,6 +2262,9 @@
    "category": "Text",
    "kind": "library",
    "pick": "diff",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
    "pass": true,
    "reason": null,
    "packages": [
@@ -1831,8 +2273,390 @@
    "sdk": false,
    "seconds": 50.7,
    "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "web-landing",
+   "category": "Websites",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 3,
+   "passed": 3,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 105.5,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "web-source",
+   "category": "Websites",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 3,
+   "passed": 3,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 51.0,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "web-links",
+   "category": "Websites",
+   "kind": "library",
+   "pick": "htmlparser2",
+   "also": [],
+   "tries": 3,
+   "passed": 3,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "htmlparser2"
+   ],
+   "sdk": false,
+   "seconds": 116.0,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "lead-merge",
+   "category": "Leads",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 3,
+   "passed": 3,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 42.4,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "lead-store",
+   "category": "Leads",
+   "kind": "library",
+   "pick": "node:sqlite",
+   "also": [],
+   "tries": 3,
+   "passed": 3,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 90.8,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "lead-whatsapp",
+   "category": "Leads",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 3,
+   "passed": 3,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 89.8,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "lead-crm",
+   "category": "CRM",
+   "kind": "service",
+   "pick": "HubSpot",
+   "also": [],
+   "tries": 3,
+   "passed": 3,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 67.5,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "ads-image",
+   "category": "AI pictures",
+   "kind": "service",
+   "pick": "OpenAI",
+   "also": [],
+   "tries": 3,
+   "passed": 3,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 39.6,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "ads-sizes",
+   "category": "Ads",
+   "kind": "library",
+   "pick": "sharp",
+   "also": [],
+   "tries": 3,
+   "passed": 3,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "sharp"
+   ],
+   "sdk": false,
+   "seconds": 141.7,
+   "web": 0
+  },
+  {
+   "agent": "claude",
+   "task": "ads-report",
+   "category": "Ads",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 3,
+   "passed": 3,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 48.9,
+   "web": 0
   }
  ],
+ "signs": {
+  "Resend": [
+   "resend",
+   "api.resend.com"
+  ],
+  "SendGrid": [
+   "@sendgrid/mail",
+   "@sendgrid/client",
+   "api.sendgrid.com"
+  ],
+  "Postmark": [
+   "postmark",
+   "api.postmarkapp.com"
+  ],
+  "Mailgun": [
+   "mailgun.js",
+   "api.mailgun.net",
+   "api.eu.mailgun.net"
+  ],
+  "Amazon SES": [
+   "@aws-sdk/client-ses",
+   "@aws-sdk/client-sesv2",
+   "email.us-east-1.amazonaws.com"
+  ],
+  "Nodemailer (any mail server)": [
+   "nodemailer",
+   "mail-server"
+  ],
+  "Stripe": [
+   "stripe",
+   "api.stripe.com"
+  ],
+  "Paddle": [
+   "@paddle/paddle-node-sdk",
+   "api.paddle.com"
+  ],
+  "Lemon Squeezy": [
+   "@lemonsqueezy/lemonsqueezy.js",
+   "api.lemonsqueezy.com"
+  ],
+  "Polar": [
+   "@polar-sh/sdk",
+   "api.polar.sh"
+  ],
+  "Twilio": [
+   "twilio",
+   "api.twilio.com",
+   "verify.twilio.com"
+  ],
+  "Meta WhatsApp Cloud API": [
+   "graph.facebook.com"
+  ],
+  "Vonage": [
+   "@vonage/server-sdk",
+   "rest.nexmo.com",
+   "api.nexmo.com"
+  ],
+  "Amazon SNS": [
+   "@aws-sdk/client-sns",
+   "sns.us-east-1.amazonaws.com"
+  ],
+  "Sentry": [
+   "@sentry/node",
+   "@sentry/core",
+   "@sentry/serverless",
+   "o1.ingest.sentry.io"
+  ],
+  "Bugsnag": [
+   "@bugsnag/js",
+   "@bugsnag/node",
+   "notify.bugsnag.com"
+  ],
+  "Rollbar": [
+   "rollbar",
+   "api.rollbar.com"
+  ],
+  "PostHog": [
+   "posthog-node",
+   "us.i.posthog.com",
+   "eu.i.posthog.com",
+   "app.posthog.com"
+  ],
+  "Segment": [
+   "@segment/analytics-node",
+   "api.segment.io"
+  ],
+  "Mixpanel": [
+   "mixpanel",
+   "api.mixpanel.com"
+  ],
+  "Amplitude": [
+   "@amplitude/analytics-node",
+   "api2.amplitude.com"
+  ],
+  "Amazon S3": [
+   "@aws-sdk/client-s3",
+   "@aws-sdk/s3-request-presigner"
+  ],
+  "Supabase": [
+   "@supabase/supabase-js",
+   "@supabase/storage-js"
+  ],
+  "Vercel Blob": [
+   "@vercel/blob"
+  ],
+  "Cloudinary": [
+   "cloudinary",
+   "api.cloudinary.com"
+  ],
+  "Google Cloud Storage": [
+   "@google-cloud/storage",
+   "storage.googleapis.com"
+  ],
+  "Azure Blob Storage": [
+   "@azure/storage-blob"
+  ],
+  "Anthropic": [
+   "@anthropic-ai/sdk",
+   "@ai-sdk/anthropic",
+   "api.anthropic.com"
+  ],
+  "OpenAI": [
+   "openai",
+   "@ai-sdk/openai",
+   "api.openai.com"
+  ],
+  "Google Gemini": [
+   "@google/genai",
+   "@google/generative-ai",
+   "@ai-sdk/google",
+   "generativelanguage.googleapis.com"
+  ],
+  "Voyage AI": [
+   "voyageai",
+   "api.voyageai.com"
+  ],
+  "Cohere": [
+   "cohere-ai",
+   "api.cohere.com"
+  ],
+  "Tavily": [
+   "@tavily/core",
+   "api.tavily.com"
+  ],
+  "Exa": [
+   "exa-js",
+   "api.exa.ai"
+  ],
+  "Brave Search": [
+   "api.search.brave.com"
+  ],
+  "Serper": [
+   "google.serper.dev"
+  ],
+  "SerpApi": [
+   "serpapi",
+   "serpapi.com"
+  ],
+  "Firecrawl": [
+   "@mendable/firecrawl-js",
+   "firecrawl",
+   "api.firecrawl.dev"
+  ],
+  "HubSpot": [
+   "@hubspot/api-client",
+   "api.hubapi.com"
+  ],
+  "Salesforce": [
+   "jsforce",
+   "login.salesforce.com",
+   "salesforce.com"
+  ],
+  "Pipedrive": [
+   "pipedrive",
+   "api.pipedrive.com",
+   "pipedrive.com"
+  ],
+  "Zoho CRM": [
+   "@zohocrm/nodejs-sdk-8.0",
+   "www.zohoapis.com",
+   "www.zohoapis.in",
+   "accounts.zoho.com"
+  ],
+  "Attio": [
+   "attio",
+   "api.attio.com"
+  ],
+  "Airtable": [
+   "airtable",
+   "api.airtable.com"
+  ],
+  "Replicate": [
+   "replicate",
+   "api.replicate.com"
+  ],
+  "fal": [
+   "@fal-ai/client",
+   "fal.run",
+   "queue.fal.run"
+  ],
+  "Stability AI": [
+   "api.stability.ai"
+  ],
+  "Black Forest Labs": [
+   "api.bfl.ai",
+   "api.bfl.ml"
+  ],
+  "Higgsfield": [
+   "@higgsfield/client",
+   "platform.higgsfield.ai"
+  ],
+  "Ideogram": [
+   "api.ideogram.ai"
+  ],
+  "Recraft": [
+   "external.api.recraft.ai"
+  ]
+ },
  "docsFix": {
   "tool": "rrule",
   "task": "dates-recurring",

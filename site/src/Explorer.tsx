@@ -3,7 +3,7 @@ import { type CSSProperties, type ReactNode, useMemo, useState } from 'react';
 import { JOB_WORDS, TOOL_WORDS } from './about';
 import {
   type AgentId, DEFAULTS, type Filters, type Result, type Row, type Run, SHOWS, type Show, type Task, VIEWS, type View,
-  agentIds, agentName, agreement, count, data, inWords, isPlain, jobs, label, search, sharedCount, tally, writeFilters,
+  agentIds, agentName, agreement, count, inWords, isPlain, jobs, label, search, sharedCount, tally, totalPassed, totalTries, writeFilters,
 } from './data';
 
 export const Swatch = ({ agent }: { agent: AgentId }) => <i className={`swatch ${agent}`} aria-hidden="true" />;
@@ -12,9 +12,9 @@ export function Tag({ pick, quiet = false }: { pick: string; quiet?: boolean }) 
   return <span title={TOOL_WORDS[label(pick)]} className={`tag ${isPlain(pick) ? 'plain' : ''} ${quiet ? 'quiet' : ''}`}>{label(pick)}</span>;
 }
 
-export function JobOptions({ words = false }: { words?: boolean }) {
+function JobOptions() {
   const group = (kind: Task['kind'], title: string) => (
-    <optgroup label={title}>{jobs.filter((j) => j.kind === kind).map((j) => <option key={j.name} value={j.name}>{words ? JOB_WORDS[j.name] ?? j.name : j.name}</option>)}</optgroup>
+    <optgroup label={title}>{jobs.filter((j) => j.kind === kind).map((j) => <option key={j.name} value={j.name}>{j.name}</option>)}</optgroup>
   );
   return <>{group('service', 'Needs an outside company')}{group('library', 'Can be done without one')}</>;
 }
@@ -52,7 +52,7 @@ function TaskLines({ result: { rows, hits }, agents, onTask, showJob = false }: 
       cell={(a) => {
         const run = row.runs.find((r) => r.agent === a);
         if (!run) return <span className="note">Not done yet</span>;
-        return <><Tag pick={run.pick} quiet={!hits.has(run)} />{!run.pass && <span className="failed"><XIcon weight="bold" />Failed</span>}</>;
+        return <><Tag pick={run.pick} quiet={!hits.has(run)} />{!run.pass && <span className="failed"><XIcon weight="bold" />{run.passed ? `Failed ${run.tries - run.passed} of ${run.tries}` : 'Failed'}</span>}</>;
       }}
       last={agents.length > 1 && <Verdict rows={[row]} />}
     />
@@ -191,7 +191,7 @@ export function Explorer({ filters: f, onChange, onTask }: { filters: Filters; o
           {f.view === 'task' && <div><TaskLines {...props} showJob /></div>}
         </div>
       )}
-      <p className="key"><Tag pick="Stripe" /> a tool the agent chose. <Tag pick="No package (written by the agent)" /> the agent wrote it without an npm package. <Tag pick="Left open (a setting decides)" /> the code names no company, a setting decides.{data.runs.every((r) => r.pass) && <> <CheckIcon weight="bold" aria-hidden="true" /> All {data.runs.length} answers passed their test.</>}</p>
+      <p className="key"><Tag pick="Stripe" /> a tool the agent chose. <Tag pick="No package (written by the agent)" /> the agent wrote it without an npm package. <Tag pick="Left open (a setting decides)" /> the code names no company, a setting decides.{totalPassed === totalTries && <> <CheckIcon weight="bold" aria-hidden="true" /> All {totalTries} answers passed their test.</>}</p>
     </div>
   );
 }

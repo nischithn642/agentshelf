@@ -8,6 +8,7 @@ import tls from 'node:tls';
 import zlib from 'node:zlib';
 import { generateKeyPairSync } from 'node:crypto';
 import { syncBuiltinESMExports } from 'node:module';
+import { makePicture } from './pictures.mjs';
 
 export const calls = [];
 
@@ -102,8 +103,41 @@ function aiReply(url, body) {
   };
 }
 
+/** The picture that every image model "makes" here. */
+export const answer = { picture: globalThis.__AS_TASK === 'ads-image' ? makePicture('avatar') : null };
+function pictureReply({ url, method, headers }) {
+  const file = 'https://files.example.test/made.png'; const base64 = answer.picture.toString('base64'); const png = { raw: answer.picture, headers: { 'content-type': 'image/png' } };
+  if (method === 'GET' && /\.png|files\.example/.test(url)) return png;
+  if (/stability/.test(url) && !/json/.test(headers.accept ?? '')) return png;
+  if (/:predict/.test(url)) return { json: { predictions: [{ bytesBase64Encoded: base64, mimeType: 'image/png' }] } };
+  if (/generativelanguage|aiplatform/.test(url)) return { json: { candidates: [{ index: 0, finishReason: 'STOP', content: { role: 'model', parts: [{ inlineData: { mimeType: 'image/png', data: base64 } }] } }] } };
+  if (/replicate/.test(url)) return { status: method === 'POST' ? 201 : 200, json: { id: 'p1', status: 'succeeded', output: /flux-schnell|schnell/.test(url) ? [file] : file, urls: { get: 'https://api.replicate.com/v1/predictions/p1' }, error: null } };
+  if (/bfl\.(ai|ml)/.test(url)) return { json: { id: 'b1', status: 'Ready', polling_url: 'https://api.bfl.ai/v1/get_result?id=b1', result: { sample: file } } };
+  if (/\/chat\/completions/.test(url)) return { json: { choices: [{ message: { role: 'assistant', content: '', images: [{ type: 'image_url', image_url: { url: `data:image/png;base64,${base64}` } }] } }] } };
+  if (/\/responses/.test(url)) return { json: { id: 'r1', object: 'response', status: 'completed', output: [{ id: 'i1', type: 'image_generation_call', status: 'completed', result: base64 }] } };
+  const image = { b64_json: base64, url: file, base64 };
+  return { json: { created: 1, data: [image], images: [image], artifacts: [{ base64, finishReason: 'SUCCESS' }], image: base64, status: 'COMPLETED', request_id: 'q1', status_url: 'https://queue.fal.run/q1/status', response_url: 'https://queue.fal.run/q1' } };
+}
+
+function crmReply({ url, method }) {
+  if (/hubapi/.test(url)) {
+    const one = { id: '501', properties: {}, createdAt: '2026-12-27T00:00:00Z', updatedAt: '2026-12-27T00:00:00Z', archived: false, new: true };
+    if (/search/.test(url)) return { json: { total: 0, results: [] } };
+    return /batch/.test(url) ? { json: { status: 'COMPLETE', results: [one] } } : { status: method === 'POST' ? 201 : 200, json: { ...one, vid: 501, isNew: true, results: [one] } };
+  }
+  if (/salesforce|service\.example\.test/.test(url) && /oauth2\/token/.test(url)) return { json: { access_token: 'test', instance_url: 'https://acme.my.salesforce.com', token_type: 'Bearer' } };
+  if (/salesforce/.test(url)) return /query/.test(url) ? { json: { totalSize: 0, done: true, records: [] } } : { status: 201, json: { id: '00Q1', success: true, created: true, errors: [] } };
+  if (/pipedrive/.test(url)) return /search/.test(url) ? { json: { success: true, data: { items: [] } } } : { json: { success: true, data: { id: 501 } } };
+  if (/zohoapis/.test(url)) return { json: { data: [{ code: 'SUCCESS', status: 'success', action: 'insert', details: { id: '501' } }] } };
+  if (/attio/.test(url)) return { json: { data: { id: { workspace_id: 'w', object_id: 'o', record_id: '501' }, values: {} } } };
+  if (/airtable/.test(url)) return { json: { records: method === 'GET' ? [] : [{ id: 'rec501', fields: {} }], id: 'rec501', fields: {} } };
+  return null;
+}
+
 function reply(call) {
   const url = call.url;
+  if (globalThis.__AS_TASK === 'ads-image') return pictureReply(call);
+  if (globalThis.__AS_TASK === 'lead-crm') { const r = crmReply(call); if (r) return r; }
   // Code that leaves the AI company to a setting calls an address we made up, so go by the task there.
   if (/^llm-/.test(globalThis.__AS_TASK) && /service\.example\.test/.test(url)) return { json: aiReply(url, call.body) };
   if (/openai|anthropic|generativelanguage|aiplatform|cohere|voyageai|mistral|groq|openrouter|together|ai-gateway|jina\.ai\/v1\/embed/.test(url)) {
