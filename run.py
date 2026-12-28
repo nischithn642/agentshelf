@@ -296,7 +296,7 @@ def run_once(agent, task, trial, args, vendors, extra=None, on_log=None):
     row = {
         "agent": agent, "model": info["model"], "effort": args.effort, "task": task["id"], "category": task["category"],
         "kind": task["kind"], "trial": trial, "pick": primary_pick(task, tools, result["hosts"], vendors),
-        "pass": result["pass"], "reason": "agent ran out of time" if late and not result["pass"] else result["reason"],
+        "pass": result["pass"], "reason": "agent ran out of time" if late and not result["pass"] else without_paths(result["reason"] or "") or None,
         **tools, "hosts": result["hosts"], "seconds": seconds, **({"blocked": info["blocked"]} if info["blocked"] else {}), "web_lookups": info["web"], "commands": len(info["commands"]),
         "output_tokens": info["output_tokens"], "final_message": without_paths(info["final"])[:1500],
         "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

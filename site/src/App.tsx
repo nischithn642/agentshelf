@@ -96,9 +96,9 @@ const STEPS: [Icon, string, string][] = [
   [TestTubeIcon, 'Hidden test', 'Does the code work?'],
 ];
 
-const workRuns = data.runs.filter((r) => workTasks.some((t) => t.id === r.task));
-const workAgents = [...new Set(workRuns.map((r) => agentName(r.agent)))].join(' and ');
-const sameEachTime = workRuns.every((r) => !r.also.length);
+const repeated = data.runs.filter((r) => r.tries > 1);
+const repeatedBy = [...new Set(repeated.map((r) => agentName(r.agent)))].join(' and ');
+const sameEachTime = repeated.every((r) => !r.also.length);
 
 export function App() {
   const [filters, setFilters] = useState<Filters>(() => readFilters(location.search));
@@ -154,7 +154,7 @@ export function App() {
             <summary>All the details</summary>
             <p>A Python script gives each agent an empty project and one task. The agent may install any package, use any service, or write the code itself. The choice comes from the packages the code imports and the addresses it calls.</p>
             <p>For outside services, the test catches the request and checks that the right data would be sent. No company received it, so none confirmed it.</p>
-            <p>The first {data.tasks.length - workTasks.length} tasks ran once with each agent. The {workTasks.length} harder ones, from website, lead and ad work, ran 3 times each, so far only with {workAgents}. {sameEachTime && 'It chose the same tool every time.'}</p>
+            <p>Most tasks ran once with each agent. {repeatedBy} did the {workTasks.length} harder ones, from website, lead and ad work, 3 times each{sameEachTime && ' and chose the same tool every time'}.</p>
             <p>I wrote the tasks and tests with help from Claude Code, which is also one of the agents. That could favour it. Both are in the repository, so you can check them.</p>
           <dl>
             {data.agents.map((a) => <div key={a.id}><dt>{a.name}</dt><dd>{a.model}, {a.effort} effort, {count(a.runs, 'task')} in {count(a.tries, 'run')}, typically {Math.round(a.medianSeconds)} seconds each</dd></div>)}

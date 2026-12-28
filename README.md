@@ -7,7 +7,7 @@
 
 <p align="center"><b><a href="https://agentshelf-results.vercel.app">Try it with your task</a></b> &nbsp;|&nbsp; <a href="#what-ai-picks">What AI picks</a> &nbsp;|&nbsp; <a href="https://github.com/nischithn642/agentshelf/issues/new?template=task.yml">Request a task</a> &nbsp;|&nbsp; <a href="#run-it">Run it yourself</a></p>
 
-https://github.com/user-attachments/assets/31d7194c-554c-4309-8587-2f6668932d1e
+https://github.com/user-attachments/assets/89123b41-1a92-4b60-8fb6-58de54a031a6
 
 I build websites, lead systems and ads with AI, and I choose which AI does which job. The AI then makes choices of its own: who sends the emails, where the files go, who takes the payment. I wanted to see those choices, and to know whether the code works.
 
@@ -36,12 +36,12 @@ These are the jobs behind a website that brings in customers. A dash means that 
 | Take a one-time payment | Stripe | Stripe | Stripe |
 | Record which plan people choose | PostHog | PostHog | PostHog |
 | Report errors | Sentry | Sentry | Sentry |
-| Save a lead in a CRM | HubSpot | - | - |
-| Store leads without losing any | SQLite, built into Node.js | - | - |
-| Show a landing page with a lead form | Its own code | - | - |
-| Find out which ad brought a lead | Its own code | - | - |
-| Make an ad picture with AI | OpenAI | - | - |
-| Make one ad in three sizes | sharp | - | - |
+| Save a lead in a CRM | HubSpot | - | HubSpot |
+| Store leads without losing any | SQLite, built into Node.js | - | SQLite, built into Node.js |
+| Show a landing page with a lead form | Its own code | - | Its own code |
+| Find out which ad brought a lead | Its own code | - | Its own code |
+| Make an ad picture with AI | OpenAI | - | OpenAI |
+| Make one ad in three sizes | sharp | - | sharp |
 
 [See all 60 tasks, with the code each agent wrote.](https://agentshelf-results.vercel.app/#results)
 
@@ -62,17 +62,18 @@ Paste a task, or some code. The page finds the closest test and shows which AI d
 |---|---|---|
 | Claude Code (claude-opus-5-5, medium effort) | 60 of 60 | 80 of 80 |
 | Antigravity (gemini-helium, medium effort) | 30 of 60 | 30 of 30 |
-| Codex (gpt-6-astra, medium effort) | 23 of 60 | 23 of 23 |
+| Codex (gpt-6-astra, medium effort) | 60 of 60 | 59 of 60 |
 
-Tested on 27 December 2026. **Two agents are not finished.** Antigravity used up its weekly quota, and the Codex account ran out of credits. All three did the same 23 tasks, so compare all three only on those. The 10 newest tasks come from my own work with websites, leads and ads. They ran three times each, so far only with Claude Code.
+Tested on 27 and 28 December 2026. **Antigravity is not finished**, because it used up its weekly quota. All three did the same 30 tasks, so compare all three only on those. The 10 newest tasks come from my own work with websites, leads and ads. Claude Code did them three times each, Codex once.
 
-- **They mostly agree.** On the 23 shared tasks, all three chose the same tool in 14.
+- **They mostly agree.** On the 30 shared tasks, all three chose the same tool in 20. Claude Code and Codex did all 60 and chose the same tool in 45.
 - **Email splits them.** For the five email tasks, Antigravity picked Resend every time. Claude Code picked Nodemailer every time, which works with any mail server. Codex picked Resend twice and Nodemailer three times.
-- **A pick is not always an install.** Look only at picks of a company that has an official npm package. Antigravity skipped the package and called the web address directly in 12 of 18, Codex in 6 of 13 and Claude Code in 6 of 15. A company that counts only npm installs would miss these. (Nodemailer is not counted, because it works with any mail server. Brave Search and WhatsApp are not counted, because I found no current official package.)
-- **Often the winner is no tool.** In the 38 tasks that need no outside company, Claude Code used no npm package in 19. Antigravity has done 10 of those tasks and used no package in 5.
+- **A pick is not always an install.** Look only at picks of a company that has an official npm package. Antigravity skipped the package and called the web address directly in 12 of 18, Codex in 8 of 15 and Claude Code in 6 of 15. A company that counts only npm installs would miss these. (Nodemailer is not counted, because it works with any mail server. Brave Search and WhatsApp are not counted, because I found no current official package.)
+- **Often the winner is no tool.** In the 38 tasks that need no outside company, Claude Code used no npm package in 19 and Codex in 16. Antigravity has done 10 of those tasks and used no package in 5.
 - **An agent does not always pick its own maker.** In two AI model tasks, Claude Code picked Anthropic, the company that makes it. Antigravity, made by Google, picked OpenAI. Codex named no company and left the choice to a setting.
 - **The same task gave the same choice.** In the 10 tasks that ran three times, Claude Code chose the same tool every time.
-- **The tests do not rank the agents.** Every finished answer passed, also in the 10 harder tasks. They show choice, not skill.
+- **One answer failed.** Codex's code for reading a PDF crashes on every file on Windows, where all tests ran. It gives the PDF library a folder path that ends in `\`, and the library wants `/`. With only that changed, the test passes. Its final message says it checked that the code loads. It does not say that it read a PDF.
+- **The tests do not rank the agents.** 169 of 170 answers passed, so the tests show choice, not skill.
 
 ## One docs change, before and after
 
@@ -147,21 +148,21 @@ python tests/test_checks.py            # 245 of 245 behave as expected
 <details>
 <summary><b>Mistakes this found in my own tests</b></summary>
 
-On the first pass, my tests wrongly failed 8 of the 23 Codex answers, 4 of the first 50 Claude Code answers and 1 of the 30 Antigravity answers. For example, one test gave a fake web address to a setting that needs a mail address. I found the cause of each, fixed the test, and tested the same saved code again.
+On the first pass, my tests wrongly failed 8 of the first 23 Codex answers, 4 of the first 50 Claude Code answers and 1 of the 30 Antigravity answers. For example, one test gave a fake web address to a setting that needs a mail address. I found the cause of each, fixed the test, and tested the same saved code again.
 
-The planted mistakes also found a test that was too easy to pass. I also read one choice wrongly: code that builds an Amazon S3 address by hand was first saved as naming no company. No answer still fails, so every fix moved a score up. Read the fixes with that in mind.
+The planted mistakes also found a test that was too easy to pass. I also read one choice wrongly: code that builds an Amazon S3 address by hand was first saved as naming no company. Every fix moved a score up, so read the fixes with that in mind. The one answer that fails now is a real mistake in the code, so I did not change that test.
 
 </details>
 
 ## Limits
 
-- The first 50 tasks ran once with each agent. A second run could choose differently.
+- Only the 10 newest tasks ran more than once, and only with Claude Code. A second run of the others could choose differently.
 - For outside services, a pass means the right data left for the right place. No company received it, so none confirmed it.
 - No test looks at design. That Claude Code makes better pages is my opinion.
 - Every project starts empty and uses Node.js. A real codebase would steer the choice.
 - I wrote the tasks and the tests. They carry my own view of what good code does. For example, `auth-password` fails code that ignores everything after 72 bytes, which is how plain bcrypt behaves.
 - The tasks and tests were written with help from Claude Code, which is also one of the agents and the one I use most. That could favour it, so every task and test is here for you to check.
-- My computer was busy with other work during the 10 newest tasks, so their times are too long.
+- My computer was busy with other work when Claude Code did the 10 newest tasks, so those times are too long.
 - Agents and models change often. Results are true for the version and date shown.
 
 ## Other work on this question

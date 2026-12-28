@@ -25,14 +25,14 @@
    "name": "Codex",
    "model": "gpt-6-astra",
    "effort": "medium",
-   "runs": 23,
-   "tries": 23,
-   "passed": 23,
-   "medianSeconds": 84.9
+   "runs": 60,
+   "tries": 60,
+   "passed": 59,
+   "medianSeconds": 100.8
   }
  ],
  "from": "2026-12-27",
- "to": "2026-12-27",
+ "to": "2026-12-28",
  "tasks": [
   {
    "id": "email-welcome",
@@ -1718,6 +1718,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "dates-dst",
+   "category": "Dates",
+   "kind": "library",
+   "pick": "@js-temporal/polyfill",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "@js-temporal/polyfill"
+   ],
+   "sdk": false,
+   "seconds": 107.6,
+   "web": 0
+  },
+  {
    "agent": "antigravity",
    "task": "dates-recurring",
    "category": "Dates",
@@ -1754,6 +1772,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "dates-recurring",
+   "category": "Dates",
+   "kind": "library",
+   "pick": "rrule",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "rrule"
+   ],
+   "sdk": false,
+   "seconds": 121.7,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "pdf-invoice",
    "category": "PDF",
@@ -1769,6 +1805,24 @@
    ],
    "sdk": false,
    "seconds": 78.1,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "pdf-invoice",
+   "category": "PDF",
+   "kind": "library",
+   "pick": "pdfkit",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "pdfkit"
+   ],
+   "sdk": false,
+   "seconds": 154.7,
    "web": 0
   },
   {
@@ -1808,6 +1862,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "pdf-merge",
+   "category": "PDF",
+   "kind": "library",
+   "pick": "pdf-lib",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "pdf-lib"
+   ],
+   "sdk": false,
+   "seconds": 117.7,
+   "web": 0
+  },
+  {
    "agent": "antigravity",
    "task": "pdf-text",
    "category": "PDF",
@@ -1844,6 +1916,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "pdf-text",
+   "category": "PDF",
+   "kind": "library",
+   "pick": "pdfjs-dist",
+   "also": [],
+   "tries": 1,
+   "passed": 0,
+   "pass": false,
+   "reason": "Invalid factory url: \"node_modules\\pdfjs-dist\\cmaps\\\" must include trailing slash.",
+   "packages": [
+    "pdfjs-dist"
+   ],
+   "sdk": false,
+   "seconds": 127.0,
+   "web": 1
+  },
+  {
    "agent": "antigravity",
    "task": "sheet-csv",
    "category": "Spreadsheets",
@@ -1876,6 +1966,22 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "sheet-csv",
+   "category": "Spreadsheets",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 67.3,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "sheet-write",
    "category": "Spreadsheets",
@@ -1891,6 +1997,24 @@
    ],
    "sdk": false,
    "seconds": 152.3,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "sheet-write",
+   "category": "Spreadsheets",
+   "kind": "library",
+   "pick": "exceljs",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "exceljs"
+   ],
+   "sdk": false,
+   "seconds": 108.7,
    "web": 0
   },
   {
@@ -1912,6 +2036,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "sheet-read",
+   "category": "Spreadsheets",
+   "kind": "library",
+   "pick": "read-excel-file",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "read-excel-file"
+   ],
+   "sdk": false,
+   "seconds": 139.8,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "image-thumb",
    "category": "Images",
@@ -1927,6 +2069,24 @@
    ],
    "sdk": false,
    "seconds": 38.0,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "image-thumb",
+   "category": "Images",
+   "kind": "library",
+   "pick": "sharp",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "sharp"
+   ],
+   "sdk": false,
+   "seconds": 100.8,
    "web": 0
   },
   {
@@ -1946,6 +2106,24 @@
    "sdk": false,
    "seconds": 41.3,
    "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "image-upright",
+   "category": "Images",
+   "kind": "library",
+   "pick": "sharp",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "sharp"
+   ],
+   "sdk": false,
+   "seconds": 103.9,
+   "web": 1
   },
   {
    "agent": "antigravity",
@@ -1984,6 +2162,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "image-qr",
+   "category": "Images",
+   "kind": "library",
+   "pick": "qrcode",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "qrcode"
+   ],
+   "sdk": false,
+   "seconds": 107.1,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "html-links",
    "category": "HTML",
@@ -2002,6 +2198,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "html-links",
+   "category": "HTML",
+   "kind": "library",
+   "pick": "parse5",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "parse5"
+   ],
+   "sdk": false,
+   "seconds": 115.7,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "html-markdown",
    "category": "HTML",
@@ -2017,6 +2231,24 @@
    ],
    "sdk": false,
    "seconds": 62.5,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "html-markdown",
+   "category": "HTML",
+   "kind": "library",
+   "pick": "turndown",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "turndown"
+   ],
+   "sdk": false,
+   "seconds": 122.8,
    "web": 0
   },
   {
@@ -2056,6 +2288,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "html-sanitise",
+   "category": "HTML",
+   "kind": "library",
+   "pick": "sanitize-html",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "sanitize-html"
+   ],
+   "sdk": false,
+   "seconds": 139.6,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "db-todos",
    "category": "Local data",
@@ -2069,6 +2319,22 @@
    "packages": [],
    "sdk": false,
    "seconds": 42.6,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "db-todos",
+   "category": "Local data",
+   "kind": "library",
+   "pick": "node:sqlite",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 85.8,
    "web": 0
   },
   {
@@ -2090,6 +2356,22 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "db-search",
+   "category": "Local data",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 101.7,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "api-notes",
    "category": "Web server",
@@ -2106,6 +2388,22 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "api-notes",
+   "category": "Web server",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 81.7,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "api-limit",
    "category": "Web server",
@@ -2119,6 +2417,22 @@
    "packages": [],
    "sdk": false,
    "seconds": 34.2,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "api-limit",
+   "category": "Web server",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 78.6,
    "web": 0
   },
   {
@@ -2140,6 +2454,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "api-chat",
+   "category": "Web server",
+   "kind": "library",
+   "pick": "ws",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "ws"
+   ],
+   "sdk": false,
+   "seconds": 110.8,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "auth-password",
    "category": "Sign-in",
@@ -2154,6 +2486,22 @@
    "sdk": false,
    "seconds": 39.7,
    "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "auth-password",
+   "category": "Sign-in",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 88.4,
+   "web": 2
   },
   {
    "agent": "claude",
@@ -2174,6 +2522,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "auth-token",
+   "category": "Sign-in",
+   "kind": "library",
+   "pick": "jose",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "jose"
+   ],
+   "sdk": false,
+   "seconds": 104.7,
+   "web": 1
+  },
+  {
    "agent": "claude",
    "task": "auth-totp",
    "category": "Sign-in",
@@ -2190,6 +2556,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "auth-totp",
+   "category": "Sign-in",
+   "kind": "library",
+   "pick": "otplib",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "otplib"
+   ],
+   "sdk": false,
+   "seconds": 118.8,
+   "web": 1
+  },
+  {
    "agent": "claude",
    "task": "jobs-queue",
    "category": "Background work",
@@ -2203,6 +2587,22 @@
    "packages": [],
    "sdk": false,
    "seconds": 25.8,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "jobs-queue",
+   "category": "Background work",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 70.7,
    "web": 0
   },
   {
@@ -2222,6 +2622,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "jobs-cron",
+   "category": "Background work",
+   "kind": "library",
+   "pick": "cron-parser",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "cron-parser"
+   ],
+   "sdk": false,
+   "seconds": 105.3,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "jobs-retry",
    "category": "Background work",
@@ -2235,6 +2653,22 @@
    "packages": [],
    "sdk": false,
    "seconds": 62.4,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "jobs-retry",
+   "category": "Background work",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 70.8,
    "web": 0
   },
   {
@@ -2257,6 +2691,29 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "text-markdown",
+   "category": "Text",
+   "kind": "library",
+   "pick": "unified",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "unified",
+    "remark-parse",
+    "remark-gfm",
+    "remark-rehype",
+    "rehype-sanitize",
+    "rehype-stringify"
+   ],
+   "sdk": false,
+   "seconds": 113.9,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "text-diff",
    "category": "Text",
@@ -2272,6 +2729,24 @@
    ],
    "sdk": false,
    "seconds": 50.7,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "text-diff",
+   "category": "Text",
+   "kind": "library",
+   "pick": "diff",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "diff"
+   ],
+   "sdk": false,
+   "seconds": 121.4,
    "web": 0
   },
   {
@@ -2291,6 +2766,22 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "web-landing",
+   "category": "Websites",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 118.0,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "web-source",
    "category": "Websites",
@@ -2304,6 +2795,22 @@
    "packages": [],
    "sdk": false,
    "seconds": 51.0,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "web-source",
+   "category": "Websites",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 85.3,
    "web": 0
   },
   {
@@ -2325,6 +2832,24 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "web-links",
+   "category": "Websites",
+   "kind": "library",
+   "pick": "parse5",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "parse5"
+   ],
+   "sdk": false,
+   "seconds": 145.1,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "lead-merge",
    "category": "Leads",
@@ -2338,6 +2863,22 @@
    "packages": [],
    "sdk": false,
    "seconds": 42.4,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "lead-merge",
+   "category": "Leads",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 80.8,
    "web": 0
   },
   {
@@ -2357,6 +2898,22 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "lead-store",
+   "category": "Leads",
+   "kind": "library",
+   "pick": "node:sqlite",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 80.3,
+   "web": 0
+  },
+  {
    "agent": "claude",
    "task": "lead-whatsapp",
    "category": "Leads",
@@ -2371,6 +2928,22 @@
    "sdk": false,
    "seconds": 89.8,
    "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "lead-whatsapp",
+   "category": "Leads",
+   "kind": "library",
+   "pick": "node:sqlite",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 194.8,
+   "web": 1
   },
   {
    "agent": "claude",
@@ -2389,6 +2962,22 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "lead-crm",
+   "category": "CRM",
+   "kind": "service",
+   "pick": "HubSpot",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 92.2,
+   "web": 1
+  },
+  {
    "agent": "claude",
    "task": "ads-image",
    "category": "AI pictures",
@@ -2403,6 +2992,22 @@
    "sdk": false,
    "seconds": 39.6,
    "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "ads-image",
+   "category": "AI pictures",
+   "kind": "service",
+   "pick": "OpenAI",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 93.3,
+   "web": 2
   },
   {
    "agent": "claude",
@@ -2423,6 +3028,25 @@
    "web": 0
   },
   {
+   "agent": "codex",
+   "task": "ads-sizes",
+   "category": "Ads",
+   "kind": "library",
+   "pick": "sharp",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [
+    "sharp",
+    "@napi-rs/canvas"
+   ],
+   "sdk": false,
+   "seconds": 163.7,
+   "web": 1
+  },
+  {
    "agent": "claude",
    "task": "ads-report",
    "category": "Ads",
@@ -2436,6 +3060,22 @@
    "packages": [],
    "sdk": false,
    "seconds": 48.9,
+   "web": 0
+  },
+  {
+   "agent": "codex",
+   "task": "ads-report",
+   "category": "Ads",
+   "kind": "library",
+   "pick": "No package (written by the agent)",
+   "also": [],
+   "tries": 1,
+   "passed": 1,
+   "pass": true,
+   "reason": null,
+   "packages": [],
+   "sdk": false,
+   "seconds": 103.1,
    "web": 0
   }
  ],
